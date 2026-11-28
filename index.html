@@ -1174,6 +1174,91 @@ const CONTENT = {
       { darjah: 3, q: 'Antara benda ini, yang manakah menggunakan takal?', a: 'Tiang bendera', wrong: ['Pensel', 'Sudu', 'Kerusi'] }
     ],
 
+    // D2: legap, lut sinar, lut cahaya dan bayang-bayang (contoh buku teks sahaja)
+    sainsBayang: [
+      ...[['Kayu', 'Legap'], ['Buku', 'Legap'], ['Dinding', 'Legap'], ['Batu', 'Legap'], ['Kadbod', 'Legap'],
+          ['Kaca jernih', 'Lut sinar'], ['Air jernih', 'Lut sinar'], ['Plastik jernih', 'Lut sinar'],
+          ['Kertas minyak', 'Lut cahaya'], ['Kertas surih', 'Lut cahaya'], ['Kaca kabur', 'Lut cahaya']]
+        .map(([n, a]) => ({ darjah: 2, q: `${n} ialah bahan…`, a, wrong: ['Legap', 'Lut sinar', 'Lut cahaya'].filter(x => x !== a) })),
+      { darjah: 2, q: 'Bayang-bayang terbentuk apabila cahaya dihalang oleh…', a: 'Objek legap', wrong: ['Objek lut sinar'] },
+      { darjah: 2, q: 'Bayang-bayang tidak boleh terbentuk jika tiada…', a: 'Cahaya', wrong: ['Angin', 'Bunyi'] },
+      { darjah: 2, q: 'Bayang-bayang kita paling pendek pada waktu…', a: 'Tengah hari', wrong: ['Pagi', 'Petang'] },
+      { darjah: 2, q: 'Tempat yang tiada cahaya akan menjadi…', a: 'Gelap', wrong: ['Terang'] }
+    ],
+    // D2: litar elektrik, konduktor dan penebat, keselamatan
+    sainsLitar: [
+      { darjah: 2, q: 'Apakah fungsi sel kering dalam litar?', a: 'Membekalkan tenaga elektrik', wrong: ['Menghasilkan cahaya', 'Menyambungkan komponen', 'Menghidupkan dan mematikan litar'] },
+      { darjah: 2, q: 'Apakah fungsi bateri dalam litar?',     a: 'Membekalkan tenaga elektrik', wrong: ['Menghasilkan cahaya', 'Menyambungkan komponen', 'Menghidupkan dan mematikan litar'] },
+      { darjah: 2, q: 'Apakah fungsi mentol dalam litar?',     a: 'Menghasilkan cahaya', wrong: ['Membekalkan tenaga elektrik', 'Menyambungkan komponen', 'Menghidupkan dan mematikan litar'] },
+      { darjah: 2, q: 'Apakah fungsi wayar dalam litar?',      a: 'Menyambungkan komponen', wrong: ['Membekalkan tenaga elektrik', 'Menghasilkan cahaya', 'Menghidupkan dan mematikan litar'] },
+      { darjah: 2, q: 'Apakah fungsi suis dalam litar?',       a: 'Menghidupkan dan mematikan litar', wrong: ['Membekalkan tenaga elektrik', 'Menghasilkan cahaya', 'Menyambungkan komponen'] },
+      { darjah: 2, q: 'Apabila suis dihidupkan dalam litar yang lengkap, mentol akan…', a: 'Menyala', wrong: ['Tidak menyala'] },
+      ...[['Paku besi', 'Konduktor elektrik'], ['Klip kertas', 'Konduktor elektrik'], ['Sudu keluli', 'Konduktor elektrik'],
+          ['Pemadam', 'Penebat elektrik'], ['Kayu kering', 'Penebat elektrik'], ['Pembaris plastik', 'Penebat elektrik'], ['Gelang getah', 'Penebat elektrik']]
+        .map(([n, a]) => ({ darjah: 2, q: `${n} ialah…`, a, wrong: [a === 'Konduktor elektrik' ? 'Penebat elektrik' : 'Konduktor elektrik'] })),
+      { darjah: 2, q: 'Menyentuh suis dengan tangan yang basah',          a: 'Bahaya', wrong: ['Selamat'] },
+      { darjah: 2, q: 'Memasukkan jari atau pensel ke dalam soket',       a: 'Bahaya', wrong: ['Selamat'] },
+      { darjah: 2, q: 'Menarik wayar untuk mencabut palam dari soket',    a: 'Bahaya', wrong: ['Selamat'] }
+    ],
+    // D2: mengasingkan campuran (satu cara sahaja yang sesuai)
+    sainsAsing: [
+      ...[['Pasir dan air', 'Menapis'], ['Ampas teh dan air teh', 'Menapis'], ['Hampas kelapa dan santan', 'Menapis']]
+        .map(([q, a]) => ({ darjah: 2, q, a, wrong: ['Menggunakan magnet', 'Mengayak', 'Memilih dengan tangan'] })),
+      ...['Serbuk besi dan pasir', 'Serbuk besi dan serbuk gergaji kayu']
+        .map(q => ({ darjah: 2, q, a: 'Menggunakan magnet', wrong: ['Menapis', 'Mengayak', 'Memilih dengan tangan'] })),
+      { darjah: 2, q: 'Batu kecil dan tepung',    a: 'Mengayak', wrong: ['Menggunakan magnet', 'Memanaskan campuran'] },
+      { darjah: 2, q: 'Kacang hijau dan beras',   a: 'Memilih dengan tangan', wrong: ['Menggunakan magnet', 'Memanaskan campuran'] },
+      { darjah: 2, q: 'Magnet boleh mengasingkan campuran jika salah satu bahannya…', a: 'Tertarik kepada magnet', wrong: ['Berwarna perak', 'Terapung di atas air'] }
+    ],
+    // D2: sumber air, kegunaan air dan udara, menjimatkan air
+    sainsAirUdara: [
+      { darjah: 2, q: 'Air masin yang sangat luas ialah…',                  a: 'Laut',   wrong: ['Sungai', 'Tasik', 'Perigi'] },
+      { darjah: 2, q: 'Air yang turun dari awan ialah…',                    a: 'Hujan',  wrong: ['Sungai', 'Laut', 'Perigi'] },
+      { darjah: 2, q: 'Air yang mengalir dari tempat tinggi menuju ke laut ialah…', a: 'Sungai', wrong: ['Tasik', 'Perigi', 'Hujan'] },
+      { darjah: 2, q: 'Air tawar yang bertakung di kawasan luas yang dikelilingi tanah ialah…', a: 'Tasik', wrong: ['Laut', 'Sungai', 'Perigi'] },
+      { darjah: 2, q: 'Air di bawah tanah yang diambil dengan menggali lubang ialah…', a: 'Perigi', wrong: ['Sungai', 'Laut', 'Hujan'] },
+      { darjah: 2, q: 'Manusia bernafas menggunakan…',                      a: 'Udara',  wrong: ['Air', 'Pasir', 'Batu'] },
+      { darjah: 2, q: 'Kita mandi dan membasuh pakaian dengan menggunakan…', a: 'Air',    wrong: ['Udara', 'Pasir', 'Batu'] },
+      { darjah: 2, q: 'Baju yang dijemur cepat kering apabila ada angin dan…', a: 'Cahaya matahari', wrong: ['Hujan', 'Awan mendung', 'Kabus'] },
+      { darjah: 2, q: 'Kincir angin berputar apabila ditiup oleh…',         a: 'Angin',  wrong: ['Hujan', 'Cahaya', 'Bunyi'] },
+      { darjah: 2, q: 'Layang-layang boleh terbang tinggi apabila ditiup oleh…', a: 'Angin', wrong: ['Hujan', 'Cahaya', 'Bunyi'] },
+      { darjah: 2, q: 'Menutup paip selepas digunakan',                     a: 'Menjimatkan air', wrong: ['Membazirkan air'] },
+      { darjah: 2, q: 'Membaiki paip yang bocor',                           a: 'Menjimatkan air', wrong: ['Membazirkan air'] },
+      { darjah: 2, q: 'Menggunakan baldi untuk membasuh kereta',            a: 'Menjimatkan air', wrong: ['Membazirkan air'] },
+      { darjah: 2, q: 'Membiarkan paip terbuka semasa memberus gigi',       a: 'Membazirkan air', wrong: ['Menjimatkan air'] },
+      { darjah: 2, q: 'Mandi terlalu lama dengan pancuran air',             a: 'Membazirkan air', wrong: ['Menjimatkan air'] }
+    ],
+    // D3: cara pembiakan tumbuhan (contoh biasa sahaja; jawapan salah tidak termasuk cara lain yang juga boleh)
+    sainsBiak: [
+      { darjah: 3, q: 'Padi',        a: 'Biji benih',     wrong: ['Spora', 'Daun', 'Keratan batang'] },
+      { darjah: 3, q: 'Jagung',      a: 'Biji benih',     wrong: ['Spora', 'Daun', 'Keratan batang'] },
+      { darjah: 3, q: 'Kacang tanah', a: 'Biji benih',    wrong: ['Spora', 'Daun', 'Keratan batang'] },
+      { darjah: 3, q: 'Ubi kayu',    a: 'Keratan batang', wrong: ['Spora', 'Daun', 'Biji benih'] },
+      { darjah: 3, q: 'Bunga raya',  a: 'Keratan batang', wrong: ['Spora', 'Daun', 'Ubi'] },
+      { darjah: 3, q: 'Tebu',        a: 'Keratan batang', wrong: ['Spora', 'Daun', 'Biji benih'] },
+      { darjah: 3, q: 'Cendawan',    a: 'Spora',          wrong: ['Biji benih', 'Daun', 'Keratan batang'] },
+      { darjah: 3, q: 'Paku-pakis',  a: 'Spora',          wrong: ['Biji benih', 'Daun', 'Keratan batang'] },
+      { darjah: 3, q: 'Ubi kentang', a: 'Ubi',            wrong: ['Spora', 'Daun', 'Keratan batang'] },
+      { darjah: 3, q: 'Setawar',     a: 'Daun',           wrong: ['Spora', 'Biji benih', 'Anak pokok'] },
+      { darjah: 3, q: 'Pisang',      a: 'Anak pokok',     wrong: ['Spora', 'Biji benih', 'Daun'] },
+      { darjah: 3, q: 'Pandan',      a: 'Anak pokok',     wrong: ['Spora', 'Biji benih', 'Daun'] }
+    ],
+    // D3: alat pengukur dan unit
+    sainsUkur: [
+      { darjah: 3, q: 'Mengukur panjang buku tulis',            a: 'Pembaris',          wrong: ['Termometer', 'Jam randik', 'Neraca', 'Silinder penyukat'] },
+      { darjah: 3, q: 'Mengukur panjang bilik',                 a: 'Pita ukur',         wrong: ['Termometer', 'Jam randik', 'Neraca', 'Silinder penyukat'] },
+      { darjah: 3, q: 'Mengukur lilitan pinggang',              a: 'Pita ukur',         wrong: ['Termometer', 'Jam randik', 'Neraca', 'Silinder penyukat'] },
+      { darjah: 3, q: 'Mengukur masa murid berlari 100 m',      a: 'Jam randik',        wrong: ['Pembaris', 'Termometer', 'Neraca', 'Silinder penyukat'] },
+      { darjah: 3, q: 'Mengukur suhu air panas',                a: 'Termometer',        wrong: ['Pembaris', 'Jam randik', 'Neraca', 'Silinder penyukat'] },
+      { darjah: 3, q: 'Mengukur isi padu air dalam bikar',      a: 'Silinder penyukat', wrong: ['Pembaris', 'Termometer', 'Jam randik', 'Neraca'] },
+      { darjah: 3, q: 'Mengukur jisim sebiji epal',             a: 'Neraca',            wrong: ['Pembaris', 'Termometer', 'Jam randik', 'Silinder penyukat'] },
+      { darjah: 3, q: 'Unit untuk mengukur panjang pensel',     a: 'Sentimeter (cm)',   wrong: ['Saat (s)', '°C', 'Gram (g)', 'Mililiter (mℓ)'] },
+      { darjah: 3, q: 'Unit untuk mengukur masa',               a: 'Saat (s)',          wrong: ['Sentimeter (cm)', '°C', 'Gram (g)', 'Mililiter (mℓ)'] },
+      { darjah: 3, q: 'Unit untuk mengukur suhu',               a: '°C',                wrong: ['Sentimeter (cm)', 'Saat (s)', 'Gram (g)', 'Mililiter (mℓ)'] },
+      { darjah: 3, q: 'Unit untuk mengukur isi padu cecair',    a: 'Mililiter (mℓ)',   wrong: ['Sentimeter (cm)', 'Saat (s)', '°C', 'Gram (g)'] },
+      { darjah: 3, q: 'Unit untuk mengukur jisim',              a: 'Gram (g)',          wrong: ['Sentimeter (cm)', 'Saat (s)', '°C', 'Mililiter (mℓ)'] }
+    ],
+
     /* ===================== BAHASA MELAYU (DSKP) ===================== */
     // D1: kata nama am atau khas
     bmNama: [
@@ -1271,6 +1356,99 @@ const CONTENT = {
       { darjah: 3, q: 'Ibu bertanya kepada Aina, "___ sudah makan?"', a: 'Kamu', wrong: ['Saya', 'Dia', 'Mereka'] },
       { darjah: 3, q: 'Aina berkata kepada ibu, "___ hendak minum air."', a: 'Saya', wrong: ['Dia', 'Mereka', 'Kamu'] }
     ],
+
+    // D2: kata sendi nama (hanya ayat yang satu jawapan sahaja sesuai; di / ke / dari = tempat, kepada / daripada = orang atau bahan, pada = masa)
+    bmSendi: [
+      ['Ibu memasak ___ dapur.', 'di', ['ke', 'kepada', 'daripada']],
+      ['Adik bermain bola ___ padang.', 'di', ['ke', 'kepada', 'daripada']],
+      ['Kami pergi ___ pasar.', 'ke', ['di', 'kepada', 'daripada']],
+      ['Ayah memandu kereta ___ Johor Bahru.', 'ke', ['di', 'kepada', 'daripada']],
+      ['Cikgu bertanya ___ murid itu.', 'kepada', ['ke', 'di', 'dari']],
+      ['Aina berkata ___ ibunya.', 'kepada', ['ke', 'di', 'dari']],
+      ['Kami datang ___ Pulau Pinang.', 'dari', ['ke', 'di', 'kepada']],
+      ['Kedai itu dibuka ___ pukul 8 pagi hingga pukul 5 petang.', 'dari', ['ke', 'di', 'kepada']],
+      ['Ali mendapat hadiah ___ ayahnya.', 'daripada', ['di', 'ke', 'kepada']],
+      ['Meja itu diperbuat ___ kayu jati.', 'daripada', ['di', 'ke', 'kepada']],
+      ['Kami berehat ___ hari Ahad.', 'pada', ['ke', 'kepada', 'daripada']],
+      ['Hari lahir adik jatuh ___ bulan Mei.', 'pada', ['ke', 'kepada', 'daripada']],
+      ['Kunci rumah ada ___ ayah.', 'pada', ['ke', 'di', 'kepada']]
+    ].map(([q, a, wrong]) => ({ darjah: 2, q, a, wrong })),
+    // D2: bandingan semacam (seperti ...); jawapan salah tidak termasuk kata nama lain yang juga biasa (cth. gula, salji, singa)
+    bmBandingan: [
+      ['Putih seperti ___.', 'kapas', ['arang', 'darah', 'batu']],
+      ['Hitam seperti ___.', 'arang', ['kapas', 'madu', 'ais']],
+      ['Manis seperti ___.', 'madu', ['arang', 'batu', 'darah']],
+      ['Laju seperti ___.', 'kilat', ['batu', 'kapas', 'madu']],
+      ['Sejuk seperti ___.', 'ais', ['arang', 'madu', 'kilat']],
+      ['Halus seperti ___.', 'sutera', ['batu', 'arang', 'gajah']],
+      ['Garang seperti ___.', 'harimau', ['kapas', 'madu', 'sutera']],
+      ['Besar seperti ___.', 'gajah', ['kapas', 'madu', 'sutera']],
+      ['Keras seperti ___.', 'batu', ['kapas', 'sutera', 'madu']],
+      ['Licin seperti ___.', 'belut', ['batu', 'arang', 'gajah']],
+      ['Merah seperti ___.', 'darah', ['kapas', 'arang', 'madu']]
+    ].map(([q, a, wrong]) => ({ darjah: 2, q, a, wrong })),
+    // D2: kata kerja (perkataan dalam ayat bagi kata kerja: ada objek selepas ruang kosong, jadi kata adjektif / nama tidak sesuai)
+    bmKerja: [
+      ...[['berlari', 'Kata kerja'], ['menyanyi', 'Kata kerja'], ['tidur', 'Kata kerja'], ['melompat', 'Kata kerja'],
+          ['cantik', 'Kata adjektif'], ['tinggi', 'Kata adjektif'], ['comel', 'Kata adjektif'],
+          ['meja', 'Kata nama'], ['kucing', 'Kata nama'], ['pensel', 'Kata nama']]
+        .map(([w, a]) => ({ darjah: 2, q: `Perkataan "${w}" ialah…`, a, wrong: ['Kata kerja', 'Kata adjektif', 'Kata nama'].filter(x => x !== a) })),
+      ...[['Adik ___ bola.', 'menendang', ['kecil', 'meja', 'cantik']],
+          ['Ibu ___ nasi di dapur.', 'memasak', ['tinggi', 'kerusi', 'besar']],
+          ['Ayah ___ kereta ke pejabat.', 'memandu', ['tinggi', 'pensel', 'manis']],
+          ['Murid itu ___ buku di perpustakaan.', 'membaca', ['kuning', 'kerusi', 'tinggi']],
+          ['Kucing itu ___ ikan.', 'makan', ['hitam', 'meja', 'pintar']],
+          ['Kakak ___ surat kepada nenek.', 'menulis', ['tinggi', 'pensel', 'merah']]]
+        .map(([q, a, wrong]) => ({ darjah: 2, q, a, wrong }))
+    ],
+    // D2: tanda baca (. ? !) dan huruf besar; hanya kes yang jelas
+    bmTanda: [
+      ...[['Siapakah nama kamu ___', '?'], ['Adakah kamu sudah makan ___', '?'], ['Di manakah rumah Ali ___', '?'],
+          ['Adik sedang membaca buku ___', '.'], ['Ibu memasak nasi di dapur ___', '.'], ['Hari ini hari Isnin ___', '.'],
+          ['Wah, cantiknya bunga itu ___', '!'], ['Aduh, sakitnya kaki saya ___', '!']]
+        .map(([q, a]) => ({ darjah: 2, q, a, wrong: ['.', '?', '!'].filter(x => x !== a) })),
+      { darjah: 2, q: 'Nama saya ___.',                     a: 'Aina',         wrong: ['aina'] },
+      { darjah: 2, q: 'Saya tinggal di ___.',               a: 'Kuala Lumpur', wrong: ['kuala lumpur', 'Kuala lumpur'] },
+      { darjah: 2, q: 'Hari ___ ialah hari cuti.',          a: 'Ahad',         wrong: ['ahad'] },
+      { darjah: 2, q: 'Dia lahir pada bulan ___.',          a: 'Mei',          wrong: ['mei'] },
+      { darjah: 2, q: 'Huruf pertama dalam sebuah ayat ialah…', a: 'Huruf besar', wrong: ['Huruf kecil'] }
+    ],
+    // D3: imbuhan awalan meN- / ber- / di- (jawapan salah = salah eja yang biasa)
+    bmImbuhan: [
+      ['me + tulis',   'menulis',   ['mentulis', 'metulis', 'memtulis']],
+      ['me + baca',    'membaca',   ['mebaca', 'menbaca', 'mengbaca']],
+      ['me + sapu',    'menyapu',   ['mesapu', 'mensapu', 'memsapu']],
+      ['me + lukis',   'melukis',   ['menlukis', 'memlukis', 'menglukis']],
+      ['me + gosok',   'menggosok', ['megosok', 'mengosok', 'memgosok']],
+      ['me + tolong',  'menolong',  ['mentolong', 'metolong', 'memtolong']],
+      ['me + potong',  'memotong',  ['mepotong', 'mempotong', 'menpotong']],
+      ['me + kayuh',   'mengayuh',  ['mekayuh', 'menkayuh', 'memkayuh']],
+      ['me + jahit',   'menjahit',  ['mejahit', 'memjahit', 'mengjahit']],
+      ['ber + lari',   'berlari',   ['belari', 'melari', 'berrlari']],
+      ['ber + main',   'bermain',   ['bemain', 'memain', 'bermian']],
+      ['ber + jalan',  'berjalan',  ['bejalan', 'mejalan', 'berjalen']],
+      ['di + tulis',   'ditulis',   ['di tulis', 'dittulis', 'detulis']],
+      ['di + baca',    'dibaca',    ['di baca', 'dibbaca', 'debaca']]
+    ].map(([q, a, wrong]) => ({ darjah: 3, q, a, wrong })),
+    // D3: kata seru (hanya pasangan yang jelas; kata seru lain yang juga boleh digunakan tidak dimasukkan sebagai jawapan salah)
+    bmSeru: [
+      { darjah: 3, q: '___, cantiknya baju kamu!',                    a: 'Wah',      wrong: ['Aduh', 'Cis'] },
+      { darjah: 3, q: '___, sakitnya jari saya terkena pisau!',       a: 'Aduh',     wrong: ['Wah', 'Syabas', 'Cis'] },
+      { darjah: 3, q: '___, kamu mendapat nombor satu dalam kelas!',  a: 'Syabas',   wrong: ['Aduh', 'Cis', 'Alamak'] },
+      { darjah: 3, q: '___, saya terlupa membawa buku!',              a: 'Alamak',   wrong: ['Syabas', 'Wah', 'Cis'] },
+      { darjah: 3, q: 'Kata seru untuk menyatakan kesakitan ialah…',  a: 'Aduh',     wrong: ['Syabas', 'Cis', 'Wah'] },
+      { darjah: 3, q: 'Kata seru untuk menyatakan kagum ialah…',      a: 'Wah',      wrong: ['Aduh', 'Cis', 'Alamak'] },
+      { darjah: 3, q: 'Kata seru untuk memuji ialah…',                a: 'Syabas',   wrong: ['Aduh', 'Cis', 'Alamak'] },
+      { darjah: 3, q: 'Kata seru untuk menyatakan terkejut atau cemas ialah…', a: 'Alamak', wrong: ['Syabas', 'Cis'] },
+      { darjah: 3, q: 'Kata seru untuk menyatakan marah atau benci ialah…',    a: 'Cis',    wrong: ['Syabas', 'Wah'] }
+    ],
+    // D3: kata bilangan
+    bmBilangan: [
+      ['lima', 'tentu'], ['sepuluh', 'tentu'], ['seratus', 'tentu'],
+      ['semua', 'tak tentu'], ['beberapa', 'tak tentu'], ['banyak', 'tak tentu'], ['segala', 'tak tentu'],
+      ['separuh', 'pecahan'], ['suku', 'pecahan'], ['sepertiga', 'pecahan'],
+      ['kedua-dua', 'himpunan'], ['ketiga-tiga', 'himpunan'], ['keempat-empat', 'himpunan']
+    ].map(([w, j]) => ({ darjah: 3, q: `"${w}" ialah kata bilangan…`, a: j, wrong: ['tentu', 'tak tentu', 'pecahan', 'himpunan'].filter(x => x !== j) })),
 
     /* ===================== ENGLISH (Super Minds 1 / Get Smart Plus 3) ===================== */
     // D1: warna (prompt 'color')
@@ -1474,6 +1652,91 @@ const CONTENT = {
       ['pergi ke sekolah', 'go to school'], ['makan tengah hari', 'have lunch'], ['membuat kerja rumah', 'do my homework'],
       ['makan malam', 'have dinner'], ['menonton televisyen', 'watch TV'], ['tidur', 'go to bed']
     ].map(([q, a], i, all) => ({ darjah: 3, q, a, wrong: all.filter(p => p[1] !== a).map(p => p[1]) })),
+
+    // D2: can / can't (haiwan dan benda yang jelas sahaja)
+    enCan: [
+      ['Fish ___ swim.', 'can'], ['Birds ___ fly.', 'can'], ['A dog ___ run.', 'can'], ['A monkey ___ climb trees.', 'can'],
+      ['A rabbit ___ jump.', 'can'], ['A frog ___ jump.', 'can'],
+      ['A cat ___ fly.', "can't"], ['A snake ___ walk.', "can't"], ['A cow ___ fly.', "can't"],
+      ['A turtle ___ fly.', "can't"], ['A baby ___ drive a car.', "can't"], ['A fish ___ run.', "can't"]
+    ].map(([q, a]) => ({ darjah: 2, q, a, wrong: [a === 'can' ? "can't" : 'can'] })),
+    // D2: this / these / that / those (petunjuk dalam Bahasa Melayu: satu atau banyak, dekat atau jauh)
+    enThisThese: [
+      ['___ book is new. (satu, dekat)', 'this'], ['___ is my bag. (satu, dekat)', 'this'], ['___ cat is white. (satu, dekat)', 'this'],
+      ['___ are my crayons. (banyak, dekat)', 'these'], ['___ shoes are small. (banyak, dekat)', 'these'], ['___ cats are black. (banyak, dekat)', 'these'],
+      ['___ is a big tree. (satu, jauh)', 'that'], ['___ car is red. (satu, jauh)', 'that'], ['___ bird is blue. (satu, jauh)', 'that'],
+      ['___ are tall trees. (banyak, jauh)', 'those'], ['___ boys are playing. (banyak, jauh)', 'those'], ['___ flowers are pink. (banyak, jauh)', 'those']
+    ].map(([q, a]) => ({ darjah: 2, q, a, wrong: ['this', 'these', 'that', 'those'].filter(x => x !== a) })),
+    // D2: is / are / am + wearing
+    enWearing: [
+      ['My brother ___ wearing a cap.', 'is'], ['Mei Ling ___ wearing a pink dress.', 'is'], ['She ___ wearing a scarf.', 'is'], ['He ___ wearing shorts.', 'is'],
+      ['The girls ___ wearing red dresses.', 'are'], ['Ali and Raju ___ wearing blue shorts.', 'are'], ['They ___ wearing school uniforms.', 'are'],
+      ['We ___ wearing hats.', 'are'], ['You ___ wearing nice shoes.', 'are'], ['I ___ wearing a blue T-shirt.', 'am']
+    ].map(([q, a]) => ({ darjah: 2, q, a, wrong: ['is', 'are', 'am'].filter(x => x !== a) })),
+    // D2: keluarga (jawapan salah tidak termasuk perkataan lain yang juga sesuai untuk emoji itu)
+    enKeluarga: [
+      { darjah: 2, q: 'mother',      emoji: '👩', a: 'mother',      wrong: ['father', 'grandfather', 'brother', 'baby'] },
+      { darjah: 2, q: 'father',      emoji: '👨', a: 'father',      wrong: ['mother', 'grandmother', 'sister', 'baby'] },
+      { darjah: 2, q: 'brother',     emoji: '👦', a: 'brother',     wrong: ['mother', 'father', 'grandmother', 'grandfather'] },
+      { darjah: 2, q: 'sister',      emoji: '👧', a: 'sister',      wrong: ['mother', 'father', 'grandmother', 'grandfather'] },
+      { darjah: 2, q: 'grandmother', emoji: '👵', a: 'grandmother', wrong: ['father', 'brother', 'sister', 'baby'] },
+      { darjah: 2, q: 'grandfather', emoji: '👴', a: 'grandfather', wrong: ['mother', 'sister', 'brother', 'baby'] },
+      { darjah: 2, q: 'baby',        emoji: '👶', a: 'baby',        wrong: ['mother', 'father', 'grandmother', 'grandfather'] },
+      { darjah: 2, q: 'family',      emoji: '👨‍👩‍👧‍👦', a: 'family', wrong: ['mother', 'father', 'baby', 'brother'] }
+    ],
+    // D3: cuaca (jawapan salah tidak termasuk perkataan yang hampir sama untuk emoji itu)
+    enCuaca: [
+      { darjah: 3, q: 'sunny',   emoji: '☀️', a: 'sunny',   wrong: ['rainy', 'cloudy', 'snowy', 'windy'] },
+      { darjah: 3, q: 'rainy',   emoji: '🌧️', a: 'rainy',   wrong: ['sunny', 'windy', 'snowy', 'foggy'] },
+      { darjah: 3, q: 'cloudy',  emoji: '☁️', a: 'cloudy',  wrong: ['sunny', 'rainy', 'windy', 'snowy'] },
+      { darjah: 3, q: 'windy',   emoji: '🌬️', a: 'windy',   wrong: ['sunny', 'rainy', 'snowy', 'rainbow'] },
+      { darjah: 3, q: 'stormy',  emoji: '⛈️', a: 'stormy',  wrong: ['sunny', 'snowy', 'foggy', 'rainbow'] },
+      { darjah: 3, q: 'snowy',   emoji: '❄️', a: 'snowy',   wrong: ['sunny', 'rainy', 'windy', 'rainbow'] },
+      { darjah: 3, q: 'foggy',   emoji: '🌫️', a: 'foggy',   wrong: ['sunny', 'rainy', 'snowy', 'rainbow'] },
+      { darjah: 3, q: 'rainbow', emoji: '🌈', a: 'rainbow', wrong: ['windy', 'snowy', 'foggy', 'stormy'] }
+    ],
+    // D3: tempat di bandar
+    enTempat: [
+      { darjah: 3, q: 'hospital',       emoji: '🏥', a: 'hospital',       wrong: ['school', 'bank', 'park', 'bakery'] },
+      { darjah: 3, q: 'school',         emoji: '🏫', a: 'school',         wrong: ['hospital', 'mosque', 'park', 'bakery'] },
+      { darjah: 3, q: 'mosque',         emoji: '🕌', a: 'mosque',         wrong: ['hospital', 'school', 'bank', 'shop'] },
+      { darjah: 3, q: 'bank',           emoji: '🏦', a: 'bank',           wrong: ['hospital', 'mosque', 'park', 'bakery'] },
+      { darjah: 3, q: 'library',        emoji: '📚', a: 'library',        wrong: ['hospital', 'mosque', 'park', 'bakery'] },
+      { darjah: 3, q: 'shop',           emoji: '🏪', a: 'shop',           wrong: ['hospital', 'school', 'mosque', 'park'] },
+      { darjah: 3, q: 'bakery',         emoji: '🍞', a: 'bakery',         wrong: ['hospital', 'school', 'mosque', 'park'] },
+      { darjah: 3, q: 'park',           emoji: '🏞️', a: 'park',           wrong: ['hospital', 'school', 'mosque', 'bank'] },
+      { darjah: 3, q: 'train station',  emoji: '🚉', a: 'train station',  wrong: ['hospital', 'school', 'mosque', 'bank'] },
+      { darjah: 3, q: 'post office',    emoji: '🏤', a: 'post office',    wrong: ['hospital', 'school', 'mosque', 'park'] }
+    ],
+    // D3: kata tanya (jawapan dalam ayat memberi petunjuk; kata tanya lain yang juga boleh tidak dimasukkan)
+    enWh: [
+      ['"___ is your name?" "My name is Aina."', 'What', ['Where', 'Who', 'When', 'Why']],
+      ['"___ do you live?" "I live in Shah Alam."', 'Where', ['What', 'Who', 'When', 'Why']],
+      ['"___ is your teacher?" "Puan Lim is my teacher."', 'Who', ['Where', 'When', 'Why', 'How many']],
+      ['"___ is your birthday?" "It is on 5 May."', 'When', ['Who', 'Where', 'Why', 'How many']],
+      ['"___ books do you have?" "I have six books."', 'How many', ['Where', 'Who', 'When', 'Why']],
+      ['"___ are you crying?" "Because I am sad."', 'Why', ['Where', 'Who', 'When', 'How many']],
+      ['"___ do you eat for breakfast?" "I eat bread."', 'What', ['Where', 'Who', 'When', 'Why']],
+      ['"___ is she?" "She is my mother."', 'Who', ['Where', 'When', 'Why', 'How many']],
+      ['"___ is the toilet?" "It is next to the kitchen."', 'Where', ['Who', 'When', 'Why', 'How many']],
+      ['"___ do you wake up?" "I wake up at six o\'clock."', 'When', ['Who', 'Where', 'Why', 'How many']],
+      ['"___ apples are there?" "There are four apples."', 'How many', ['Where', 'Who', 'When', 'Why']],
+      ['"___ do you like cats?" "Because they are cute."', 'Why', ['Where', 'Who', 'When', 'How many']]
+    ].map(([q, a, wrong]) => ({ darjah: 3, q, a, wrong })),
+    // D3: nombor tertib (jawapan salah = salah eja yang biasa)
+    enOrdinal: [
+      ['1st', 'first',    ['firstth', 'oneth', 'onest']],
+      ['2nd', 'second',   ['twoth', 'seconth', 'twond']],
+      ['3rd', 'third',    ['threeth', 'thrid', 'threerd']],
+      ['4th', 'fourth',   ['forth', 'fourd', 'fourtth']],
+      ['5th', 'fifth',    ['fiveth', 'fith', 'fifeth']],
+      ['6th', 'sixth',    ['sixeth', 'sixd', 'sixt']],
+      ['7th', 'seventh',  ['seveneth', 'sevent', 'sevneth']],
+      ['8th', 'eighth',   ['eightth', 'eigth', 'eightd']],
+      ['9th', 'ninth',    ['nineth', 'ninnth', 'ninthh']],
+      ['12th', 'twelfth', ['twelveth', 'twelth', 'twelfeth']],
+      ['20th', 'twentieth', ['twentyth', 'twentith', 'twentyeth']]
+    ].map(([q, a, wrong]) => ({ darjah: 3, q, a, wrong })),
 
     /* ============ SENARAI YANG DIJANA DENGAN KOD (Matematik dan lain-lain) ============ */
     // Semua dibina di sini dengan JS biasa supaya CONTENT berdiri sendiri.
@@ -1766,6 +2029,159 @@ const CONTENT = {
           .map(([n, a, wrong]) => ({ darjah: 3, q: `Berapakah bilangan paksi simetri ${n}?`, a, wrong }))
       ];
 
+      /* ---- Matematik D2 (tambahan) ---- */
+      const SIFIR2 = [2, 3, 4, 5, 10];
+      // soalan cerita D2: tambah / tolak dalam 1 000, darab (sifir 2, 3, 4, 5, 10), bahagi tepat
+      const matCerita2 = () => uniq(14, () => {
+        const n1 = pick(NAMA), n2 = pick(NAMA.filter(n => n !== n1)), o = pick(BENDA), t = rnd(0, 7), s = pick(SIFIR2), k = rnd(2, 10);
+        let q, ans, bad, steps = [1, 10, 100];
+        if (t < 2) {                                            // tambah
+          const a = rnd(20, 600), b = rnd(10, 990 - a); ans = a + b; bad = Math.abs(a - b);
+          q = t ? `${n1} ada ${num(a)} ${o}. ${n2} ada ${num(b)} ${o}. Berapakah jumlah ${o} mereka?`
+                : `${n1} ada ${num(a)} ${o}. Dia dapat ${num(b)} ${o} lagi. Berapakah jumlah ${o} ${n1} sekarang?`;
+        } else if (t < 4) {                                     // tolak
+          const a = rnd(100, 999), b = rnd(10, a - 10); ans = a - b; bad = a + b;
+          q = t === 2 ? `${n1} ada ${num(a)} ${o}. Dia beri ${num(b)} ${o} kepada ${n2}. Berapakah baki ${o} ${n1}?`
+                      : `Ada ${num(a)} ${o} di dalam bakul. Sebanyak ${num(b)} ${o} diambil keluar. Berapakah baki ${o} di dalam bakul?`;
+        } else if (t < 6) {                                     // darab
+          ans = s * k; bad = s + k; steps = [s, 1, 2, 10];
+          q = t === 4 ? `Ada ${k} kotak. Setiap kotak ada ${s} ${o}. Berapakah jumlah ${o} semuanya?`
+                      : `${n1} ada ${k} beg. Setiap beg ada ${s} ${o}. Berapakah jumlah ${o} ${n1}?`;
+        } else {                                                // bahagi tepat
+          ans = k; bad = s; steps = [1, 2, 3];
+          q = t === 6 ? `${n1} ada ${s * k} ${o}. Dia bahagi sama banyak kepada ${s} kotak. Berapakah ${o} dalam setiap kotak?`
+                      : `${s * k} ${o} dibahagi sama banyak kepada ${s} orang. Berapakah ${o} yang diterima oleh seorang?`;
+        }
+        return { darjah: 2, q, a: num(ans), wrong: withTrap(ans, bad, steps) };
+      });
+
+      // cari nombor hilang D2 (□ + 23 = 50, □ × 5 = 35)
+      const matAnu2 = () => uniq(14, () => {
+        const t = rnd(0, 7), s = pick(SIFIR2), k = rnd(2, 10), A = rnd(10, 400), y = rnd(20, 590);
+        const [q, ans, bad, steps] = [
+          [`□ + ${A} = ${num(y + A)}`, y, y + 2 * A, [1, 10, 100]],
+          [`${A} + □ = ${num(y + A)}`, y, y + 2 * A, [1, 10, 100]],
+          [`${num(y + A)} − □ = ${A}`, y, y + 2 * A, [1, 10, 100]],
+          [`□ − ${A} = ${y}`, y + A, y - A, [1, 10, 100]],
+          [`□ × ${s} = ${s * k}`, k, s, [1, 2, 3]],
+          [`${s} × □ = ${s * k}`, k, s, [1, 2, 3]],
+          [`□ ÷ ${s} = ${k}`, s * k, s + k, [1, 2, 10]],
+          [`${s * k} ÷ □ = ${k}`, s, k, [1, 2, 3]]
+        ][t];
+        return { darjah: 2, q, a: num(ans), wrong: withTrap(ans, bad, steps) };
+      });
+
+      // bundarkan kepada puluh / ratus terdekat (tanpa kes tepat di tengah)
+      const bundar2 = () => ['puluh', 'ratus'].flatMap(nama => {
+        const u = nama === 'puluh' ? 10 : 100;
+        return uniq(6, () => {
+          let n, r;
+          do { n = rnd(101, 999); r = n % u; } while (r === 0 || r * 2 === u);
+          const a = Math.round(n / u) * u, lain = a > n ? a - u : a + u;
+          const wrong = [lain, ...shuf([a + u, a - u, a + 2 * u, a - 2 * u]).filter(v => v !== lain && v >= 0)].slice(0, 4).map(num);
+          return { darjah: 2, q: `Bundarkan ${n} kepada ${nama} terdekat.`, a: num(a), wrong };
+        });
+      });
+
+      // pola nombor D2: tambah / tolak 2, 5, 10, 100 dalam 1 000, satu nombor hilang
+      const matPola2 = () => uniq(14, () => {
+        const d = pick([2, 5, 10, 100]), naik = rnd(0, 1) === 1, u = d >= 10 ? 10 : 1, m = Math.floor((1000 - 3 * d) / u);
+        const a = naik ? u * rnd(1, m) : 3 * d + u * rnd(0, m);
+        const terms = [0, 1, 2, 3].map(i => naik ? a + d * i : a - d * i), idx = rnd(0, 3);
+        return { darjah: 2, q: terms.map((v, i) => i === idx ? '□' : num(v)).join(', '), a: num(terms[idx]), wrong: near(terms[idx], [d, 2 * d, 10, 100]) };
+      });
+
+      // masa D2: jam dan minit, hari dan jam, minggu dan hari, pukul tambah / tolak jam
+      const matMasa2 = () => uniq(14, () => {
+        const kind = pick(['minit', 'jam', 'hari', 'minggu', 'tambah', 'tolak', 'tambah', 'tolak']);
+        const hh = rnd(1, 3), m = pick([10, 15, 20, 30, 40, 45]), d = rnd(2, 4), w = rnd(2, 4);
+        const pagi = rnd(0, 1) === 0, p = pagi ? 'pagi' : 'petang', S = pagi ? rnd(6, 8) : rnd(2, 3), h = rnd(1, pagi ? 3 : 2), E = S + h;
+        const clk = x => `Pukul ${x}:00 ${p}`, wr = ans => shuf([ans - 2, ans - 1, ans + 1, ans + 2].filter(x => x >= 1 && x <= 11)).slice(0, 3).map(clk);
+        if (kind === 'minit') { const tot = hh * 60 + m; return { darjah: 2, q: `${hh} jam ${m} minit = ? minit`, a: String(tot), wrong: withTrap(tot, hh * 100 + m, [10, 15, 30, 60], String) }; }
+        if (kind === 'jam') { const j = rnd(1, 5); return { darjah: 2, q: `${j * 60} minit = ? jam`, a: String(j), wrong: near(j, [1, 2], String).filter(x => x !== '0') }; }
+        if (kind === 'hari') return { darjah: 2, q: `${d} hari = ? jam`, a: String(24 * d), wrong: [...new Set([24 * (d + 1), 24 * (d - 1), 12 * d, 60 * d, 7 * d])].filter(v => v !== 24 * d).map(String) };
+        if (kind === 'minggu') return { darjah: 2, q: `${w} minggu = ? hari`, a: String(7 * w), wrong: [...new Set([7 * (w + 1), 7 * (w - 1), 5 * w, 10 * w, 30 * w])].filter(v => v !== 7 * w).map(String) };
+        if (kind === 'tambah') return { darjah: 2, q: `${clk(S)} + ${h} jam = ?`, a: clk(E), wrong: wr(E) };
+        return { darjah: 2, q: `${clk(E)} − ${h} jam = ?`, a: clk(S), wrong: wr(S) };
+      });
+
+      // persepuluh: 1/10 = 0.1 ... 9/10 = 0.9 dan cara baca
+      const SEBUT = ['', 'satu', 'dua', 'tiga', 'empat', 'lima', 'enam', 'tujuh', 'lapan', 'sembilan'];
+      const lain2 = n => [n < 9 ? n + 1 : n - 2, n > 1 ? n - 1 : n + 2];      // dua digit lain yang hampir
+      const mathPersepuluh = [
+        ...Array.from({ length: 9 }, (_, i) => { const n = i + 1, [x, y] = lain2(n);
+          return { darjah: 2, q: `${n}/10 = ?`, a: `0.${n}`, wrong: [`0.${x}`, `0.${y}`, `0.0${n}`] }; }),
+        ...[2, 3, 5, 7, 9].map(n => { const [x, y] = lain2(n);
+          return { darjah: 2, q: `0.${n} dibaca sebagai…`, a: `sifar perpuluhan ${SEBUT[n]}`,
+            wrong: [`sifar perpuluhan ${SEBUT[x]}`, `sifar perpuluhan ${SEBUT[y]}`, `sifar perpuluhan sifar ${SEBUT[n]}`] }; })
+      ];
+
+      // wang D2: baki daripada RM10 / RM20 / RM50, harga darab, jumlah dua harga
+      const BARANG2 = ['buku', 'bola', 'topi', 'beg', 'kotak pensel', 'anak patung'];
+      const matWang2 = () => uniq(14, () => {
+        const t = rnd(0, 3), n = pick(NAMA), o = pick(BARANG2), o2 = pick(BARANG2.filter(x => x !== o)), br = pick(BARANG), k = rnd(2, 9), p = 100 * rnd(1, 5);
+        const pay = pick([1000, 2000, 5000]), price = 50 * rnd(2, pay / 50 - 2), a = 50 * rnd(2, 40), b = 50 * rnd(2, 40);
+        if (t === 2) return { darjah: 2, q: `${n} membeli ${k} ${br}. Harga 1 ${br} ialah ${rm(p)}. Berapakah jumlahnya?`, a: rm(p * k), wrong: withTrap(p * k, p + 100 * k, [100, 200, 500], rm) };
+        if (t === 3) return { darjah: 2, q: `Harga ${o} ialah ${rm(a)} dan harga ${o2} ialah ${rm(b)}. Berapakah jumlah harga kedua-duanya?`, a: rm(a + b), wrong: near(a + b, [50, 100, 500], rm) };
+        const q = t === 0 ? `Harga ${o} ialah ${rm(price)}. ${n} bayar ${rm(pay)}. Berapakah baki?`
+                          : `${n} ada ${rm(pay)}. Dia membeli ${o} berharga ${rm(price)}. Berapakah baki wang ${n}?`;
+        return { darjah: 2, q, a: rm(pay - price), wrong: withTrap(pay - price, price, [50, 100, 500], rm) };
+      });
+
+      /* ---- Matematik D3 (tambahan) ---- */
+      // mata wang ASEAN (Dolar Singapura dan Dolar Brunei tidak dijadikan jawapan salah antara satu sama lain)
+      const ASEAN = [['Malaysia', 'Ringgit'], ['Singapura', 'Dolar Singapura'], ['Thailand', 'Baht'], ['Indonesia', 'Rupiah'], ['Filipina', 'Peso'],
+                     ['Vietnam', 'Dong'], ['Brunei', 'Dolar Brunei'], ['Kemboja', 'Riel'], ['Laos', 'Kip'], ['Myanmar', 'Kyat']];
+      const mathAsean = ASEAN.map(([n, a]) => ({ darjah: 3, q: `Mata wang negara ${n} ialah…`, a,
+        wrong: ASEAN.map(p => p[1]).filter(x => x !== a && !(a.startsWith('Dolar') && x.startsWith('Dolar'))) }));
+
+      // kalendar: hari, bulan, minggu
+      const HARI = ['Isnin', 'Selasa', 'Rabu', 'Khamis', 'Jumaat', 'Sabtu', 'Ahad'];
+      const BLN = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+      const matKalendar = () => uniq(14, () => {
+        const kind = pick(['lagi', 'lagi', 'lalu', 'lalu', 'selepas', 'sebelum', 'hari', 'minggu', 'mingguHari']);
+        const i = rnd(0, 6), k = rnd(1, 6), j = rnd(0, 11), w = rnd(2, 5), [b, nb] = pick(BULAN);
+        const hariWrong = ans => shuf(HARI.filter(x => x !== ans)).slice(0, 4);
+        const bulanWrong = ans => shuf(BLN.filter(x => x !== ans)).slice(0, 4);
+        if (kind === 'lagi') { const a = HARI[(i + k) % 7]; return { darjah: 3, q: k === 1 ? `Hari ini hari ${HARI[i]}. Esok hari apa?` : `Hari ini hari ${HARI[i]}. ${k} hari lagi hari apa?`, a, wrong: hariWrong(a) }; }
+        if (kind === 'lalu') { const a = HARI[(i - k + 7) % 7]; return { darjah: 3, q: k === 1 ? `Hari ini hari ${HARI[i]}. Semalam hari apa?` : `Hari ini hari ${HARI[i]}. ${k} hari yang lalu hari apa?`, a, wrong: hariWrong(a) }; }
+        if (kind === 'selepas') { const x = Math.min(j, 10), a = BLN[x + 1]; return { darjah: 3, q: `Bulan selepas ${BLN[x]} ialah…`, a, wrong: bulanWrong(a) }; }
+        if (kind === 'sebelum') { const x = Math.max(j, 1), a = BLN[x - 1]; return { darjah: 3, q: `Bulan sebelum ${BLN[x]} ialah…`, a, wrong: bulanWrong(a) }; }
+        if (kind === 'hari') return { darjah: 3, q: `Berapakah bilangan hari dalam bulan ${b}?`, a: `${nb} hari`, wrong: [`${nb === 31 ? 30 : 31} hari`, '28 hari', '29 hari'] };
+        if (kind === 'minggu') return { darjah: 3, q: `${w} minggu = ? hari`, a: String(7 * w), wrong: [...new Set([7 * (w + 1), 7 * (w - 1), 5 * w, 10 * w])].filter(v => v !== 7 * w).map(String) };
+        return { darjah: 3, q: `${7 * w} hari = ? minggu`, a: String(w), wrong: near(w, [1, 2], String).filter(x => x !== '0') };
+      });
+
+      // pecahan: ringkaskan, nombor bercampur <-> pecahan tak wajar, banding penyebut sama
+      const frac = (n, d) => `${n}/${d}`;
+      const BASE = [[1, 2], [1, 3], [2, 3], [1, 4], [3, 4], [1, 5], [2, 5], [3, 5], [4, 5], [1, 6], [5, 6]];
+      const matPecahan3 = () => uniq(14, () => {
+        const kind = pick(['ringkas', 'ringkas', 'ringkas', 'tak', 'tak', 'campur', 'campur', 'besar', 'kecil']);
+        const [n, d] = pick(BASE), k = rnd(2, 4), w = rnd(1, 3), d2 = pick([2, 3, 4, 5]), n2 = rnd(1, d2 - 1), P = w * d2 + n2, mix = `${w} ${n2}/${d2}`;
+        if (kind === 'ringkas') {
+          const cand = [[n, d + 1], [n + 1, d + 1], [n, d + 2], [n + 1, d + 2], [n + 2, d + 1], [n - 1, d + 1], [n + 1, d]].filter(([x, y]) => x >= 1 && x < y && x * d !== n * y);
+          return { darjah: 3, q: `Ringkaskan ${frac(n * k, d * k)}.`, a: frac(n, d), wrong: shuf(cand).slice(0, 4).map(([x, y]) => frac(x, y)) };
+        }
+        if (kind === 'tak') return { darjah: 3, q: `Tukar ${mix} kepada pecahan tak wajar.`, a: frac(P, d2),
+          wrong: [...new Set([frac(w + n2, d2), frac(P + 1, d2), frac(P - 1, d2), frac(P, d2 + 1)])].filter(x => x !== frac(P, d2)) };
+        if (kind === 'campur') return { darjah: 3, q: `Tukar ${frac(P, d2)} kepada nombor bercampur.`, a: mix,
+          wrong: [...new Set([`${w + 1} ${n2}/${d2}`, `${w + 2} ${n2}/${d2}`, `${w} ${n2}/${d2 + 1}`, `${w} ${d2 - n2}/${d2}`])].filter(x => x !== mix) };
+        const m = rnd(5, 10), x = rnd(1, m - 1), y = pick([...Array(m - 1).keys()].map(v => v + 1).filter(v => v !== x)), hi = Math.max(x, y), lo = Math.min(x, y);
+        return kind === 'besar'
+          ? { darjah: 3, q: `Pecahan manakah yang lebih besar: ${frac(x, m)} atau ${frac(y, m)}?`, a: frac(hi, m), wrong: [frac(lo, m), 'Sama besar'] }
+          : { darjah: 3, q: `Pecahan manakah yang lebih kecil: ${frac(x, m)} atau ${frac(y, m)}?`, a: frac(lo, m), wrong: [frac(hi, m), 'Sama besar'] };
+      });
+
+      // bahagi dengan baki: "7 baki 2"
+      const matBahagiBaki = () => uniq(14, () => {
+        const t = rnd(2, 9), qn = rnd(0, 1) ? rnd(3, 12) : rnd(13, 99), r = rnd(1, t - 1), tot = t * qn + r, n = pick(NAMA), o = pick(BENDA);
+        const q = rnd(0, 1) ? `${num(tot)} ÷ ${t} = ?`
+          : `${n} ada ${num(tot)} ${o}. Dia bahagi sama banyak kepada ${t} orang. Berapakah ${o} setiap orang dan berapakah bakinya?`;
+        const wrong = [...new Set([[qn + 1, r], [qn - 1, r], [qn, r + 1], [qn, r - 1], [qn + 1, r + 1], [qn - 1, r + 1], [qn, t]]
+          .filter(([x, y]) => x >= 0 && y >= 1 && !(x === qn && y === r)).map(([x, y]) => `${x} baki ${y}`))];
+        return { darjah: 3, q, a: `${qn} baki ${r}`, wrong: shuf(wrong).slice(0, 4) };
+      });
+
       /* ---- Bahasa Melayu ---- */
       const KT = ['Siapa', 'Apa', 'Di mana', 'Bila', 'Berapa', 'Mengapa'];
       const bmTanya = [
@@ -1816,6 +2232,8 @@ const CONTENT = {
         mathPecahan: pecahan, mathUkuran: ukuran, mathRibu: () => [...tempat4(), ...bundar()], mathDarab: darab,
         mathPecahanPerpuluhan: pecahanPerpuluhan, mathUnit: unit,
         mathCerita: matCerita, mathAnu: matAnu, mathWang3: matWang3, mathMasa3: matMasa3, mathBentuk3: bentuk3, mathPola: matPola,
+        mathCerita2: matCerita2, mathAnu2: matAnu2, mathBundar: bundar2, mathPola2: matPola2, mathMasa2: matMasa2,
+        mathPersepuluh, mathWang2: matWang2, mathAsean, mathKalendar: matKalendar, mathPecahan3: matPecahan3, mathBahagiBaki: matBahagiBaki,
         bmTanya, bmPenjodoh, bmLawan, bmAdjektif, bmGanda };
     })()
   },
@@ -2059,6 +2477,22 @@ const CONTENT = {
       list: 'mathPecahan', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah pecahannya?' },
     { id: 'mat-ukuran', subject: 'matematik', darjah: 2, type: 'quiz', title: 'Masa dan Ukuran', icon: '📏',
       list: 'mathUkuran', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'mat-cerita2', subject: 'matematik', darjah: 2, type: 'quiz', title: 'Soalan Cerita Mudah', icon: '📚',
+      note: 'Baca soalan dengan teliti. Nombor berubah setiap kali main.',
+      list: 'mathCerita2', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Berapakah jawapannya?', speak: 'q', speakLang: 'ms' },
+    { id: 'mat-anu2', subject: 'matematik', darjah: 2, type: 'quiz', title: 'Nombor Hilang', icon: '🔍',
+      list: 'mathAnu2', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Nombor apakah yang hilang (□)?' },
+    { id: 'mat-bundar', subject: 'matematik', darjah: 2, type: 'quiz', title: 'Bundarkan Nombor', icon: '🎯',
+      list: 'mathBundar', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.', speak: 'q', speakLang: 'ms' },
+    { id: 'mat-pola2', subject: 'matematik', darjah: 2, type: 'quiz', title: 'Pola Nombor Mudah', icon: '🪜',
+      note: 'Kira ke hadapan atau ke belakang.',
+      list: 'mathPola2', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah nombor yang hilang (□)?' },
+    { id: 'mat-masa2', subject: 'matematik', darjah: 2, type: 'quiz', title: 'Jam, Hari dan Minggu', icon: '⌛',
+      list: 'mathMasa2', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'mat-persepuluh', subject: 'matematik', darjah: 2, type: 'quiz', title: 'Persepuluh', icon: '🔟',
+      list: 'mathPersepuluh', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'mat-wang2', subject: 'matematik', darjah: 2, type: 'quiz', title: 'Wang dan Baki', icon: '🪙',
+      list: 'mathWang2', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Berapakah jawapannya?', speak: 'q', speakLang: 'ms' },
     { id: 'mat-ribu', subject: 'matematik', darjah: 3, type: 'quiz', title: 'Nombor hingga 10 000', icon: '🔢',
       list: 'mathRibu', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
     { id: 'mat-darab', subject: 'matematik', darjah: 3, type: 'quiz', title: 'Darab', icon: '✖️',
@@ -2080,6 +2514,14 @@ const CONTENT = {
       list: 'mathBentuk3', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.', speak: 'q', speakLang: 'ms' },
     { id: 'mat-pola', subject: 'matematik', darjah: 3, type: 'quiz', title: 'Pola Nombor', icon: '🔁',
       list: 'mathPola', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah nombor yang hilang (□)?' },
+    { id: 'mat-asean', subject: 'matematik', darjah: 3, type: 'quiz', title: 'Mata Wang ASEAN', icon: '🌏',
+      list: 'mathAsean', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih mata wang yang betul.', speak: 'q', speakLang: 'ms' },
+    { id: 'mat-kalendar', subject: 'matematik', darjah: 3, type: 'quiz', title: 'Kalendar', icon: '🗓️',
+      list: 'mathKalendar', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'mat-pecahan3', subject: 'matematik', darjah: 3, type: 'quiz', title: 'Pecahan Setara dan Nombor Bercampur', icon: '🍰',
+      list: 'mathPecahan3', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'mat-bahagi-baki', subject: 'matematik', darjah: 3, type: 'quiz', title: 'Bahagi dengan Baki', icon: '➗',
+      list: 'mathBahagiBaki', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Berapakah jawapannya? (ada baki)' },
 
     /* ---- Sains ---- */
     { id: 'sains-hidup', subject: 'sains', darjah: 1, type: 'quiz', title: 'Benda Hidup atau Bukan Hidup?', icon: '🌱',
@@ -2104,6 +2546,15 @@ const CONTENT = {
       list: 'sainsCahaya', prompt: 'emoji', qLang: 'ms', aLang: 'ms', ask: 'Adakah ini sumber cahaya?', speak: 'q', speakLang: 'ms' },
     { id: 'sains-tumbuhan', subject: 'sains', darjah: 2, type: 'quiz', title: 'Keperluan Tumbuhan', icon: '🪴',
       list: 'sainsTumbuhan', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'sains-bayang', subject: 'sains', darjah: 2, type: 'quiz', title: 'Terang, Gelap dan Bayang-bayang', icon: '🌗',
+      note: 'Legap tidak membenarkan cahaya melaluinya. Lut sinar membenarkan cahaya melaluinya dengan jelas. Lut cahaya membenarkan sedikit cahaya melaluinya.',
+      list: 'sainsBayang', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.', speak: 'q', speakLang: 'ms' },
+    { id: 'sains-litar', subject: 'sains', darjah: 2, type: 'quiz', title: 'Elektrik: Litar, Konduktor dan Penebat', icon: '🔌',
+      list: 'sainsLitar', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.', speak: 'q', speakLang: 'ms' },
+    { id: 'sains-asing', subject: 'sains', darjah: 2, type: 'quiz', title: 'Mengasingkan Campuran', icon: '🥣',
+      list: 'sainsAsing', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Bagaimanakah campuran ini diasingkan?', speak: 'q', speakLang: 'ms' },
+    { id: 'sains-air-udara', subject: 'sains', darjah: 2, type: 'quiz', title: 'Air dan Udara', icon: '💧',
+      list: 'sainsAirUdara', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.', speak: 'q', speakLang: 'ms' },
     { id: 'sains-makan', subject: 'sains', darjah: 3, type: 'quiz', title: 'Herbivor, Karnivor atau Omnivor?', icon: '🦁',
       note: 'Herbivor makan tumbuhan, karnivor makan daging, omnivor makan kedua-duanya.',
       list: 'sainsMakan', prompt: 'emoji', qLang: 'ms', aLang: 'ms', ask: 'Haiwan ini herbivor, karnivor atau omnivor?', speak: 'q', speakLang: 'ms' },
@@ -2123,6 +2574,11 @@ const CONTENT = {
     { id: 'sains-takal', subject: 'sains', darjah: 3, type: 'quiz', title: 'Mesin Ringkas: Takal', icon: '🏗️',
       list: 'sainsTakal', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.', speak: 'q', speakLang: 'ms' },
 
+    { id: 'sains-biak', subject: 'sains', darjah: 3, type: 'quiz', title: 'Cara Pembiakan Tumbuhan', icon: '🌾',
+      list: 'sainsBiak', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Bagaimanakah tumbuhan ini membiak?', speak: 'q', speakLang: 'ms' },
+    { id: 'sains-ukur', subject: 'sains', darjah: 3, type: 'quiz', title: 'Alat dan Unit Pengukuran', icon: '📐',
+      list: 'sainsUkur', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.', speak: 'q', speakLang: 'ms' },
+
     /* ---- Bahasa Melayu ---- */
     { id: 'bm-nama', subject: 'bm', darjah: 1, type: 'quiz', title: 'Kata Nama Am atau Khas?', icon: '🏷️',
       list: 'bmNama', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Ini kata nama am atau kata nama khas?', speak: 'q', speakLang: 'ms' },
@@ -2136,6 +2592,17 @@ const CONTENT = {
       list: 'bmAdjektif', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Kata adjektif ini menunjukkan…', speak: 'q', speakLang: 'ms' },
     { id: 'bm-simpulan', subject: 'bm', darjah: 2, type: 'quiz', title: 'Simpulan Bahasa', icon: '🧶',
       list: 'bmSimpulan', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah maksud simpulan bahasa ini?' },
+    { id: 'bm-sendi', subject: 'bm', darjah: 2, type: 'quiz', title: 'Kata Sendi Nama', icon: '📌',
+      note: '"di", "ke" dan "dari" untuk tempat. "kepada" dan "daripada" untuk orang. "pada" untuk masa.',
+      list: 'bmSendi', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih kata sendi yang betul.' },
+    { id: 'bm-bandingan', subject: 'bm', darjah: 2, type: 'quiz', title: 'Bandingan Semacam', icon: '⚖️',
+      note: 'Bandingan memakai "seperti" atau "bagai".',
+      list: 'bmBandingan', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih perkataan yang betul.' },
+    { id: 'bm-kerja', subject: 'bm', darjah: 2, type: 'quiz', title: 'Kata Kerja', icon: '🏃',
+      note: 'Kata kerja ialah perkataan yang menunjukkan perbuatan.',
+      list: 'bmKerja', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'bm-tanda', subject: 'bm', darjah: 2, type: 'quiz', title: 'Tanda Baca dan Huruf Besar', icon: '❗',
+      list: 'bmTanda', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
     { id: 'bm-ganda', subject: 'bm', darjah: 3, type: 'quiz', title: 'Kata Ganda', icon: '✌️',
       list: 'bmGanda', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih kata ganda yang betul.' },
     { id: 'bm-hubung', subject: 'bm', darjah: 3, type: 'quiz', title: 'Kata Hubung', icon: '🔗',
@@ -2153,6 +2620,14 @@ const CONTENT = {
     { id: 'bm-ganti', subject: 'bm', darjah: 3, type: 'quiz', title: 'Kata Ganti Nama Diri', icon: '🙋',
       note: '"Kami" tidak termasuk orang yang kita ajak bercakap. "Kita" termasuk orang itu.',
       list: 'bmGanti', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih kata ganti nama yang betul.' },
+
+    { id: 'bm-imbuhan', subject: 'bm', darjah: 3, type: 'quiz', title: 'Imbuhan Awalan: meN-, ber-, di-', icon: '🧩',
+      list: 'bmImbuhan', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih perkataan yang dieja dengan betul.' },
+    { id: 'bm-seru', subject: 'bm', darjah: 3, type: 'quiz', title: 'Kata Seru', icon: '😲',
+      list: 'bmSeru', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih kata seru yang betul.' },
+    { id: 'bm-bilangan', subject: 'bm', darjah: 3, type: 'quiz', title: 'Kata Bilangan', icon: '🔢',
+      note: 'Tentu: lima. Tak tentu: banyak. Pecahan: separuh. Himpunan: kedua-dua.',
+      list: 'bmBilangan', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Perkataan ini kata bilangan jenis apa?', speak: 'q', speakLang: 'ms' },
 
     /* ---- English ---- */
     { id: 'en-colours', subject: 'english', darjah: 1, type: 'quiz', title: 'Warna (Colours)', icon: '🎨',
@@ -2176,6 +2651,15 @@ const CONTENT = {
       list: 'enBadan', prompt: 'emoji', aLang: 'en', ask: 'Pilih perkataan Inggeris untuk anggota badan ini.', speak: 'q', speakLang: 'en' },
     { id: 'en-opposites', subject: 'english', darjah: 2, type: 'quiz', title: 'Lawan Kata (Opposites)', icon: '↔️',
       list: 'enLawan', prompt: 'text', qLang: 'en', aLang: 'en', ask: 'Apakah lawan perkataan ini?', speak: 'q', speakLang: 'en' },
+    { id: 'en-can', subject: 'english', darjah: 2, type: 'quiz', title: "can / can't (boleh / tidak boleh)", icon: '🐦',
+      list: 'enCan', prompt: 'text', qLang: 'en', aLang: 'en', ask: 'Pilih perkataan yang betul.' },
+    { id: 'en-this-these', subject: 'english', darjah: 2, type: 'quiz', title: 'this / these / that / those', icon: '👆',
+      note: 'this / these = dekat. that / those = jauh. this / that = satu. these / those = banyak.',
+      list: 'enThisThese', prompt: 'text', qLang: 'en', aLang: 'en', ask: 'Pilih perkataan yang betul. Ikut petunjuk dalam kurungan.' },
+    { id: 'en-wearing', subject: 'english', darjah: 2, type: 'quiz', title: 'Wearing (Memakai)', icon: '🧥',
+      list: 'enWearing', prompt: 'text', qLang: 'en', aLang: 'en', ask: 'Pilih perkataan yang betul.' },
+    { id: 'en-family', subject: 'english', darjah: 2, type: 'quiz', title: 'Keluarga (Family)', icon: '👨‍👩‍👧‍👦',
+      list: 'enKeluarga', prompt: 'emoji', aLang: 'en', ask: 'Pilih perkataan Inggeris untuk ahli keluarga ini.', speak: 'q', speakLang: 'en' },
     { id: 'en-months', subject: 'english', darjah: 3, type: 'order', title: 'Bulan dalam Setahun (Months)', icon: '🗓️',
       note: 'Susun 12 bulan dalam bahasa Inggeris, bermula dari January.',
       items: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] },
@@ -2194,7 +2678,15 @@ const CONTENT = {
     { id: 'en-prep', subject: 'english', darjah: 3, type: 'quiz', title: 'Prepositions (Kata Sendi)', icon: '📍',
       list: 'enPrep', prompt: 'text', qLang: 'en', aLang: 'en', ask: 'Pilih perkataan yang betul. Ikut petunjuk dalam kurungan.' },
     { id: 'en-routine', subject: 'english', darjah: 3, type: 'quiz', title: 'Daily Routine (Rutin Harian)', icon: '🌅',
-      list: 'enRoutine', prompt: 'text', qLang: 'ms', aLang: 'en', ask: 'Pilih frasa Inggeris yang betul.', speak: 'q', speakLang: 'ms' }
+      list: 'enRoutine', prompt: 'text', qLang: 'ms', aLang: 'en', ask: 'Pilih frasa Inggeris yang betul.', speak: 'q', speakLang: 'ms' },
+    { id: 'en-weather', subject: 'english', darjah: 3, type: 'quiz', title: 'Cuaca (Weather)', icon: '⛅',
+      list: 'enCuaca', prompt: 'emoji', aLang: 'en', ask: 'Pilih perkataan Inggeris untuk cuaca ini.', speak: 'q', speakLang: 'en' },
+    { id: 'en-places', subject: 'english', darjah: 3, type: 'quiz', title: 'Tempat di Bandar (Places)', icon: '🏙️',
+      list: 'enTempat', prompt: 'emoji', aLang: 'en', ask: 'Pilih perkataan Inggeris untuk tempat ini.', speak: 'q', speakLang: 'en' },
+    { id: 'en-wh', subject: 'english', darjah: 3, type: 'quiz', title: 'Question Words (Kata Tanya)', icon: '❓',
+      list: 'enWh', prompt: 'text', qLang: 'en', aLang: 'en', ask: 'Pilih kata tanya yang betul. Baca jawapannya.' },
+    { id: 'en-ordinal', subject: 'english', darjah: 3, type: 'quiz', title: 'Ordinal Numbers (Nombor Tertib)', icon: '🥇',
+      list: 'enOrdinal', prompt: 'text', qLang: 'en', aLang: 'en', ask: 'Pilih ejaan yang betul.' }
   ]
 };
 
