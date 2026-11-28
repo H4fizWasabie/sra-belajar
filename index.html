@@ -589,6 +589,19 @@ const CONTENT = {
       { darjah: 2, q: 'Menyapa jiran dengan senyuman',           a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
       { darjah: 2, q: 'Membaling sampah ke halaman rumah jiran', a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
       { darjah: 2, q: 'Berlari dan menjerit di dalam masjid',    a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 2, q: 'Memakai tali pinggang keledar di dalam kereta', a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Berdiri di atas kerusi bas',              a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 2, q: 'Membaca doa menaiki kenderaan',           a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Solat sunat tahiyatul masjid apabila masuk masjid', a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Bermain kejar-kejar di dalam masjid',     a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 2, q: 'Datang awal ke kelas',                    a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Meniru kerja rumah kawan',                a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 2, q: 'Berwuduk sebelum memegang Al-Quran',      a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Meletakkan Al-Quran di tempat tinggi seperti rehal', a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Membaling Al-Quran',                      a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 2, q: 'Menconteng dinding tandas awam',          a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 2, q: 'Menjaga kebersihan taman permainan',      a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Memetik bunga di taman awam',             a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
       { darjah: 3, q: 'Menziarahi kawan yang sakit',             a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
       { darjah: 3, q: 'Menepati janji',                          a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
       { darjah: 3, q: 'Memaafkan kawan yang meminta maaf',       a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
@@ -996,6 +1009,136 @@ const CONTENT = {
       { darjah: 2, q: 'مَعَ السَّلَامَةِ',  a: 'Selamat jalan' },
       { darjah: 2, q: 'كَيْفَ حَالُكَ؟',  a: 'Apa khabar?' },
       { darjah: 2, q: 'أَهْلًا وَسَهْلًا',  a: 'Selamat datang' }
+    ],
+
+    /* ============ TAMBAHAN DARJAH 2 (agama): pusingan kedua ============ */
+    // Tauhid D2: sifat malaikat (Betul / Salah)
+    malaikatSifat: [
+      ['Malaikat dijadikan daripada nur (cahaya)', 'Betul'],
+      ['Malaikat tidak makan dan minum', 'Betul'],
+      ['Malaikat sentiasa taat kepada Allah', 'Betul'],
+      ['Malaikat tidak pernah menderhaka kepada Allah', 'Betul'],
+      ['Beriman kepada malaikat ialah rukun iman yang kedua', 'Betul'],
+      ['Malaikat dijadikan daripada tanah', 'Salah'],
+      ['Malaikat dijadikan daripada api', 'Salah'],
+      ['Malaikat boleh dilihat oleh kita setiap hari', 'Salah'],
+      ['Malaikat makan dan minum seperti manusia', 'Salah']
+    ].map(([q, a]) => ({ darjah: 2, q, a, wrong: [a === 'Betul' ? 'Salah' : 'Betul'] })),
+
+    // Tauhid D2: fakta tentang kitab Allah
+    kitabFakta: [
+      { darjah: 2, q: 'Al-Quran diturunkan kepada…', a: 'Nabi Muhammad SAW', wrong: ['Nabi Musa', 'Nabi Isa', 'Nabi Daud'] },
+      { darjah: 2, q: 'Al-Quran diturunkan melalui…', a: 'Malaikat Jibril', wrong: ['Malaikat Mikail', 'Malaikat Israfil', 'Malaikat Izrail'] },
+      { darjah: 2, q: 'Al-Quran diturunkan dalam bahasa…', a: 'Arab', wrong: ['Melayu', 'Inggeris', 'Cina'] },
+      { darjah: 2, q: 'Al-Quran diturunkan pada bulan…', a: 'Ramadan', wrong: ['Rejab', 'Syawal', 'Zulhijjah'] },
+      { darjah: 2, q: 'Kitab Allah yang terakhir diturunkan ialah…', a: 'Al-Quran', wrong: ['Taurat', 'Zabur', 'Injil'] },
+      { darjah: 2, q: 'Salah seorang nabi yang menerima Suhuf ialah…', a: 'Nabi Ibrahim', wrong: ['Nabi Isa', 'Nabi Daud', 'Nabi Muhammad SAW'] },
+      { darjah: 2, q: 'Beriman kepada kitab ialah rukun iman yang…', a: 'Ketiga', wrong: ['Pertama', 'Kedua', 'Keempat'] },
+      { darjah: 2, q: 'Berapakah bilangan kitab Allah yang wajib kita ketahui?', a: '4', wrong: ['2', '3', '5'] }
+    ],
+
+    // Feqah D2: cara membersihkan najis
+    bersuciNajis: [
+      { darjah: 2, q: 'Najis mughallazah dibasuh sebanyak…', a: '7 kali', wrong: ['1 kali', '3 kali', '5 kali'] },
+      { darjah: 2, q: 'Salah satu basuhan najis mughallazah dicampur dengan…', a: 'Tanah', wrong: ['Sabun', 'Garam', 'Gula'] },
+      { darjah: 2, q: 'Selepas najis dibuang, najis mukhaffafah dibersihkan dengan…', a: 'Merenjis air ke tempat yang terkena najis',
+        wrong: ['Membasuh 7 kali dengan tanah', 'Mengelap dengan kain kering sahaja', 'Membiarkannya kering sahaja'] },
+      { darjah: 2, q: 'Najis mutawassitah dibasuh hingga hilang…', a: 'Warna, bau dan rasanya', wrong: ['Warna sahaja', 'Bau sahaja', 'Warna dan bau sahaja'] },
+      { darjah: 2, q: 'Cara sertu (samak) ialah cara membersihkan najis…', a: 'Mughallazah', wrong: ['Mukhaffafah', 'Mutawassitah'] },
+      { darjah: 2, q: 'Najis yang paling ringan ialah najis…', a: 'Mukhaffafah', wrong: ['Mutawassitah', 'Mughallazah'] },
+      { darjah: 2, q: 'Najis yang paling berat ialah najis…', a: 'Mughallazah', wrong: ['Mukhaffafah', 'Mutawassitah'] }
+    ],
+
+    // Feqah D2: mandi wajib dan mandi sunat; rukun mandi wajib (bilangan rukun sengaja tidak disebut)
+    mandi: [
+      ...[
+        ['Mandi sebelum solat Jumaat', 'Mandi sunat'],
+        ['Mandi pada pagi Hari Raya Aidilfitri', 'Mandi sunat'],
+        ['Mandi pada pagi Hari Raya Aidiladha', 'Mandi sunat'],
+        ['Mandi sebelum memakai ihram', 'Mandi sunat'],
+        ['Mandi selepas memandikan jenazah', 'Mandi sunat'],
+        ['Mandi selepas habis haid', 'Mandi wajib'],
+        ['Mandi selepas habis nifas', 'Mandi wajib']
+      ].map(([q, a]) => ({ darjah: 2, q: q + ' ialah…', a, wrong: [a === 'Mandi sunat' ? 'Mandi wajib' : 'Mandi sunat'] })),
+      { darjah: 2, q: 'Antara rukun mandi wajib ialah…', a: 'Niat', wrong: ['Berkumur', 'Membaca Bismillah', 'Memakai sabun'] },
+      { darjah: 2, q: 'Selain niat, antara rukun mandi wajib ialah…', a: 'Meratakan air ke seluruh badan', wrong: ['Berkumur', 'Membaca Bismillah', 'Memakai sabun'] }
+    ],
+
+    // Feqah D2: hadas kecil atau besar (hanya kes yang jelas)
+    hadasKecilBesar: [
+      ['Buang air kecil', 'Hadas kecil'],
+      ['Buang air besar', 'Hadas kecil'],
+      ['Kentut', 'Hadas kecil'],
+      ['Tidur nyenyak tanpa tetap punggung', 'Hadas kecil'],
+      ['Haid', 'Hadas besar'],
+      ['Nifas', 'Hadas besar'],
+      ['Wiladah (bersalin)', 'Hadas besar']
+    ].map(([q, a]) => ({ darjah: 2, q, a, wrong: [a === 'Hadas kecil' ? 'Hadas besar' : 'Hadas kecil'] })),
+
+    // Akhlak D2: apakah yang kita buat atau ucapkan?
+    adabBila: [
+      { darjah: 2, q: 'Apabila menguap, kita…', a: 'Menutup mulut', wrong: ['Membuka mulut seluas-luasnya', 'Menjerit kuat-kuat', 'Mengejek orang lain'] },
+      { darjah: 2, q: 'Apabila mendengar azan, kita…', a: 'Diam dan menjawab azan', wrong: ['Terus bermain dengan bising', 'Menjerit kuat-kuat', 'Berlari keluar rumah'] },
+      { darjah: 2, q: 'Apabila masuk ke dalam rumah, kita…', a: 'Memberi salam', wrong: ['Menjerit memanggil nama', 'Terus masuk tanpa berkata apa-apa', 'Mengucap Subhanallah'] },
+      { darjah: 2, q: 'Apabila orang bersin dan mengucap Alhamdulillah, kita menjawab…', a: 'Yarhamukallah', wrong: ['Astaghfirullah', 'Subhanallah', 'Insya-Allah'] },
+      { darjah: 2, q: 'Apabila mendapat nikmat, kita mengucap…', a: 'Alhamdulillah', wrong: ['Astaghfirullah', 'Insya-Allah', "Inna lillahi wa inna ilaihi raji'un"] },
+      { darjah: 2, q: 'Apabila terlupa atau terbuat salah, kita mengucap…', a: 'Astaghfirullah', wrong: ['Alhamdulillah', 'Insya-Allah', 'Subhanallah'] },
+      { darjah: 2, q: 'Apabila melihat sesuatu yang menakjubkan, kita mengucap…', a: 'Subhanallah', wrong: ['Astaghfirullah', 'Insya-Allah', "Inna lillahi wa inna ilaihi raji'un"] },
+      { darjah: 2, q: 'Apabila berjanji akan buat sesuatu esok, kita mengucap…', a: 'Insya-Allah', wrong: ['Astaghfirullah', 'Subhanallah', 'Alhamdulillah'] },
+      { darjah: 2, q: 'Apabila mendengar berita kematian, kita mengucap…', a: "Inna lillahi wa inna ilaihi raji'un", wrong: ['Bismillah', 'Insya-Allah', 'Jazakallahu khairan'] }
+    ],
+
+    // Hafazan D2: maksud nama surah. Elak pasangan yang boleh keliru (Waktu Subuh / Masa).
+    maksudSurah: ((m, elak) => m.map(([q, a]) => ({ darjah: 2, q, a,
+      wrong: m.map(x => x[1]).filter(x => x !== a && !(elak[a] || []).includes(x)) })))([
+      ['An-Nas', 'Manusia'], ['Al-Falaq', 'Waktu Subuh'], ['Al-Fil', 'Gajah'], ["Al-'Asr", 'Masa'],
+      ['Al-Kafirun', 'Orang-orang kafir'], ['An-Nasr', 'Pertolongan'], ['Al-Kauthar', 'Nikmat yang banyak'],
+      ['Az-Zalzalah', 'Kegoncangan'], ['Al-Humazah', 'Pengumpat'], ['At-Takathur', 'Bermegah-megah'],
+      ['Quraisy', 'Nama satu kaum Arab (Quraisy)']
+    ], { 'Waktu Subuh': ['Masa'], 'Masa': ['Waktu Subuh'] }),
+
+    // Hafazan D2: kisah / tajuk dalam surah (jawapan salah: nama surah D1/D2 yang pasti bukan jawapan)
+    kisahSurah: [
+      { darjah: 2, q: 'Kisah tentera bergajah Abrahah', a: 'Al-Fil', wrong: ['Al-Kafirun', 'Al-Masad', "Al-'Asr"] },
+      { darjah: 2, q: 'Kisah kaum Quraisy berdagang pada musim sejuk dan musim panas', a: 'Quraisy', wrong: ['Al-Kauthar', 'An-Nasr', 'Al-Falaq'] },
+      { darjah: 2, q: 'Surah tentang sifat keesaan Allah', a: 'Al-Ikhlas', wrong: ['Al-Masad', 'Al-Fil', 'Az-Zalzalah'] },
+      { darjah: 2, q: 'Surah tentang hari bumi bergoncang', a: 'Az-Zalzalah', wrong: ['Al-Fil', 'Al-Kauthar', 'An-Nas'] },
+      { darjah: 2, q: 'Surah yang menyuruh kita menggunakan masa dengan baik', a: "Al-'Asr", wrong: ['Al-Kauthar', 'Al-Masad', 'Al-Fil'] },
+      { darjah: 2, q: 'Surah yang menceritakan Abu Lahab', a: 'Al-Masad', wrong: ['Al-Fil', 'An-Nasr', 'Al-Ikhlas'] },
+      { darjah: 2, q: 'Surah tentang pertolongan Allah dan pembukaan Kota Makkah', a: 'An-Nasr', wrong: ['Al-Kauthar', 'Al-Humazah', 'Al-Fil'] }
+    ],
+
+    // Bahasa Arab D2: sayur, makanan dan minuman, sukan (huruf Arab: ك dan ي sahaja)
+    sayurArab: [
+      { darjah: 2, q: 'جَزَرٌ',    emoji: '🥕', a: 'lobak merah' },
+      { darjah: 2, q: 'طَمَاطِمُ',  emoji: '🍅', a: 'tomato' },
+      { darjah: 2, q: 'بَصَلٌ',    emoji: '🧅', a: 'bawang' },
+      { darjah: 2, q: 'ثُومٌ',     emoji: '🧄', a: 'bawang putih' },
+      { darjah: 2, q: 'بَطَاطِسُ',  emoji: '🥔', a: 'kentang' },
+      { darjah: 2, q: 'خِيَارٌ',    emoji: '🥒', a: 'timun' },
+      { darjah: 2, q: 'ذُرَةٌ',     emoji: '🌽', a: 'jagung' },
+      { darjah: 2, q: 'فِلْفِلٌ',   emoji: '🌶️', a: 'cili' }
+    ],
+    makananArab: [
+      { darjah: 2, q: 'خُبْزٌ',   emoji: '🍞', a: 'roti' },
+      { darjah: 2, q: 'أَرُزٌّ',   emoji: '🍚', a: 'nasi' },
+      { darjah: 2, q: 'حَلِيبٌ',  emoji: '🥛', a: 'susu' },
+      { darjah: 2, q: 'مَاءٌ',    emoji: '💧', a: 'air' },
+      { darjah: 2, q: 'شَايٌ',    emoji: '🍵', a: 'teh' },
+      { darjah: 2, q: 'بَيْضٌ',   emoji: '🥚', a: 'telur' },
+      { darjah: 2, q: 'عَسَلٌ',   emoji: '🍯', a: 'madu' },
+      { darjah: 2, q: 'عَصِيرٌ',  emoji: '🧃', a: 'jus' },
+      { darjah: 2, q: 'سَمَكٌ',   emoji: '🐟', a: 'ikan' },
+      { darjah: 2, q: 'دَجَاجٌ',  emoji: '🍗', a: 'ayam' }
+    ],
+    sukanArab: [
+      { darjah: 2, q: 'كُرَةُ الْقَدَمِ',    emoji: '⚽', a: 'bola sepak' },
+      { darjah: 2, q: 'كُرَةُ السَّلَّةِ',    emoji: '🏀', a: 'bola keranjang' },
+      { darjah: 2, q: 'السِّبَاحَةُ',        emoji: '🏊', a: 'renang' },
+      { darjah: 2, q: 'الْجَرْيُ',          emoji: '🏃', a: 'lari' },
+      { darjah: 2, q: 'رُكُوبُ الدَّرَّاجَةِ', emoji: '🚴', a: 'berbasikal' },
+      { darjah: 2, q: 'رُكُوبُ الْخَيْلِ',    emoji: '🏇', a: 'menunggang kuda' },
+      { darjah: 2, q: 'الرِّمَايَةُ',        emoji: '🏹', a: 'memanah' }
     ],
 
     /* ========================== SAINS (KSSR) ========================== */
@@ -2227,7 +2370,34 @@ const CONTENT = {
       const bmGanda = ['rumah', 'buku', 'kereta', 'kucing', 'pokok', 'bunga', 'burung', 'kerusi'].map(w =>
         ({ darjah: 3, q: `Kata ganda bagi "${w}" ialah…`, a: `${w}-${w}`, wrong: [`${w}${w}`, `${w} ${w}`, `${w}2`] }));
 
-      return { rukunKe, ayatSurah, mathTT100: tt100, mathBentuk3D: bentuk3D, mathBentuk2D: bentuk2D, mathJam,
+      /* ---- Jawi D2: huruf pertama perkataan (dijana setiap pusingan daripada jawiPerkataan) ---- */
+      const jawiHurufAwal = () => {
+        const L = CONTENT.lists, semua = L.jawiHuruf.map(h => h.q);
+        const huruf = semua.filter(c => !'ىةء'.includes(c));   // elak huruf yang serupa rupa dengan ي, ه dan ا
+        return L.jawiPerkataan.map(w => ({ darjah: w.darjah, q: w.q, emoji: w.emoji, a: [...w.a][0] }))
+          .filter(w => semua.includes(w.a))
+          .map(w => ({ ...w, wrong: shuf(huruf.filter(c => c !== w.a)).slice(0, 3) }));
+      };
+
+      /* ---- Tauhid D2: sifat wajib atau sifat mustahil bagi Allah (dari sifat20, hanya D1-D2) ---- */
+      const sifatWajibMustahil = () => CONTENT.lists.sifat20.filter(s => s.darjah <= 2).flatMap(s => [
+        { darjah: s.darjah, q: s.q,     a: 'Sifat wajib bagi Allah',    wrong: ['Sifat mustahil bagi Allah'] },
+        { darjah: s.darjah, q: s.lawan, a: 'Sifat mustahil bagi Allah', wrong: ['Sifat wajib bagi Allah'] }
+      ]);
+
+      /* ---- Hafazan D2: surah ke berapa? (darjah 1: surah 114-106, darjah 2: surah 105-98) ---- */
+      const nomborSurah = [
+        [114, 'An-Nas'], [113, 'Al-Falaq'], [112, 'Al-Ikhlas'], [111, 'Al-Masad'], [110, 'An-Nasr'],
+        [109, 'Al-Kafirun'], [108, 'Al-Kauthar'], [107, "Al-Ma'un"], [106, 'Quraisy'],
+        [105, 'Al-Fil'], [104, 'Al-Humazah'], [103, "Al-'Asr"], [102, 'At-Takathur'],
+        [101, "Al-Qari'ah"], [100, "Al-'Adiyat"], [99, 'Az-Zalzalah'], [98, 'Al-Bayyinah']
+      ].map(([n, q]) => ({ darjah: n >= 106 ? 1 : 2, q, a: String(n), wrong: near(n, [1, 2, 3], String).filter(x => +x <= 114) }));
+
+      /* ---- Bahasa Arab D2: angka Arab 11-200 (٠-٩) -> nombor biasa ---- */
+      const angkaArab = () => uniq(12, () => { const n = rnd(11, 200);
+        return { darjah: 2, q: String(n).replace(/\d/g, d => String.fromCharCode(0x660 + +d)), a: String(n), wrong: near(n, [1, 2, 10, 100], String) }; });
+
+      return { rukunKe, ayatSurah, jawiHurufAwal, sifatWajibMustahil, nomborSurah, angkaArab, mathTT100: tt100, mathBentuk3D: bentuk3D, mathBentuk2D: bentuk2D, mathJam,
         mathSifir: sifir, mathBahagi: bahagi, mathTT1000: tt1000, mathTempat3: tempat3, mathWang: wang,
         mathPecahan: pecahan, mathUkuran: ukuran, mathRibu: () => [...tempat4(), ...bundar()], mathDarab: darab,
         mathPecahanPerpuluhan: pecahanPerpuluhan, mathUnit: unit,
@@ -2253,6 +2423,8 @@ const CONTENT = {
       list: 'jawiPerkataan', reverse: true, prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah bunyi perkataan Jawi ini?' },
     { id: 'jawi-kadkata', subject: 'jawi', darjah: 2, type: 'flash', title: 'Kad Perkataan Jawi', icon: '📇',
       list: 'jawiPerkataan', reverse: true, qLang: 'ar', aLang: 'ms', speak: 'a', speakLang: 'ms' },
+    { id: 'jawi-huruf-awal', subject: 'jawi', darjah: 2, type: 'quiz', title: 'Huruf Pertama', icon: '🔤',
+      list: 'jawiHurufAwal', prompt: 'emoji', aLang: 'ar', ask: 'Perkataan Jawi bagi gambar ini bermula dengan huruf apa?' },
 
     /* ---- Tauhid ---- */
     { id: 'rukun-iman', subject: 'akidah', darjah: 1, type: 'order', title: 'Susun Rukun Iman', icon: '🌟',
@@ -2278,6 +2450,12 @@ const CONTENT = {
       speak: 'q', speakLang: 'ms' },
     { id: 'rukun-ke', subject: 'akidah', darjah: 2, type: 'quiz', title: 'Rukun Ke Berapa?', icon: '🔢',
       list: 'rukunKe', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'sifat-wajib-mustahil', subject: 'akidah', darjah: 2, type: 'quiz', title: 'Sifat Wajib atau Mustahil?', icon: '⚖️',
+      list: 'sifatWajibMustahil', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Sifat ini wajib atau mustahil bagi Allah?' },
+    { id: 'malaikat-sifat', subject: 'akidah', darjah: 2, type: 'quiz', title: 'Sifat Malaikat', icon: '😇',
+      list: 'malaikatSifat', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Betul atau salah?' },
+    { id: 'kitab-fakta', subject: 'akidah', darjah: 2, type: 'quiz', title: 'Kitab Allah', icon: '📖',
+      list: 'kitabFakta', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
     { id: 'rasul25-kad', subject: 'akidah', darjah: 3, type: 'flash', title: 'Kad 25 Rasul', icon: '🃏',
       list: 'rasul25', qLang: 'ms', aLang: 'ms' },
     { id: 'rasul25-kuiz', subject: 'akidah', darjah: 3, type: 'quiz', title: 'Kuiz 25 Rasul', icon: '🎯',
@@ -2314,6 +2492,12 @@ const CONTENT = {
       list: 'hadas', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
     { id: 'wudhu-rukun-sunat', subject: 'ibadah', darjah: 2, type: 'quiz', title: 'Rukun atau Sunat Wudhu?', icon: '💦',
       list: 'wudhuRukunSunat', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Perkara ini rukun atau sunat wudhu?' },
+    { id: 'bersuci-najis', subject: 'ibadah', darjah: 2, type: 'quiz', title: 'Cara Membersihkan Najis', icon: '🧽',
+      list: 'bersuciNajis', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'mandi', subject: 'ibadah', darjah: 2, type: 'quiz', title: 'Mandi Wajib & Mandi Sunat', icon: '🛁',
+      list: 'mandi', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'hadas-kecil-besar', subject: 'ibadah', darjah: 2, type: 'quiz', title: 'Hadas Kecil atau Hadas Besar?', icon: '🚽',
+      list: 'hadasKecilBesar', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Ini hadas kecil atau hadas besar?' },
     { id: 'rukun-solat', subject: 'ibadah', darjah: 3, type: 'flash', keepOrder: true, title: 'Kad 13 Rukun Solat', icon: '🃏',
       note: 'Turutan mengikut satu buku teks biasa. Ikut turutan yang diajar oleh ustazah.',
       list: 'rukunSolat', qLang: 'ms', aLang: 'ms' },
@@ -2338,6 +2522,8 @@ const CONTENT = {
       list: 'adab', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Adakah ini adab yang baik?' },
     { id: 'adab-harian', subject: 'akhlak', darjah: 2, type: 'quiz', title: 'Adab Harian', icon: '🌼',
       list: 'adabHarian', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah yang patut kita lakukan?' },
+    { id: 'adab-bila', subject: 'akhlak', darjah: 2, type: 'quiz', title: 'Bilakah Kita…?', icon: '💬',
+      list: 'adabBila', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah yang patut kita buat atau ucapkan?' },
     { id: 'sifat-hati', subject: 'akhlak', darjah: 6, type: 'quiz', title: 'Maksud Sifat Mahmudah & Mazmumah', icon: '💭',
       list: 'sifatHati', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah maksud sifat ini?' },
     { id: 'mahmudah', subject: 'akhlak', darjah: 6, type: 'quiz', title: 'Terpuji atau Keji?', icon: '⚖️',
@@ -2364,6 +2550,12 @@ const CONTENT = {
       items: ["'Abasa", "An-Nazi'at", "An-Naba'"] },
     { id: 'berapa-ayat', subject: 'quran', darjah: 1, type: 'quiz', title: 'Berapa Ayat?', icon: '🔢',
       list: 'ayatSurah', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Berapakah bilangan ayat surah ini?' },
+    { id: 'nombor-surah', subject: 'quran', darjah: 2, type: 'quiz', title: 'Surah Ke Berapa?', icon: '#️⃣',
+      list: 'nomborSurah', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Surah ini surah yang ke berapa?' },
+    { id: 'maksud-surah', subject: 'quran', darjah: 2, type: 'quiz', title: 'Maksud Nama Surah', icon: '💡',
+      list: 'maksudSurah', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah maksud nama surah ini?' },
+    { id: 'kisah-surah', subject: 'quran', darjah: 2, type: 'quiz', title: 'Kisah dalam Surah', icon: '📜',
+      list: 'kisahSurah', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Ini kisah atau tajuk dalam surah yang mana?' },
     { id: 'nun-mati', subject: 'quran', darjah: 4, type: 'quiz', title: 'Hukum Nun Mati & Tanwin', icon: '📘',
       list: 'nunMati', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Nun mati atau tanwin bertemu huruf ini. Apakah hukumnya?' },
     { id: 'mim-mati', subject: 'quran', darjah: 4, type: 'quiz', title: 'Hukum Mim Mati', icon: '📗',
@@ -2411,6 +2603,14 @@ const CONTENT = {
       list: 'pakaianArab', reverse: true, prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Arab untuk pakaian ini.' },
     { id: 'arab-ucapan', subject: 'arab', darjah: 2, type: 'quiz', title: 'Ucapan Harian', icon: '👋',
       list: 'ucapanArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah maksud ucapan Arab ini?', speak: 'q', speakLang: 'ar' },
+    { id: 'arab-sayur', subject: 'arab', darjah: 2, type: 'quiz', title: 'Sayur-sayuran', icon: '🥕',
+      list: 'sayurArab', reverse: true, prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Arab untuk sayur ini.' },
+    { id: 'arab-makanan', subject: 'arab', darjah: 2, type: 'quiz', title: 'Makanan dan Minuman', icon: '🍞',
+      list: 'makananArab', reverse: true, prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Arab untuk makanan atau minuman ini.' },
+    { id: 'arab-sukan', subject: 'arab', darjah: 2, type: 'quiz', title: 'Sukan', icon: '⚽',
+      list: 'sukanArab', reverse: true, prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Arab untuk sukan ini.' },
+    { id: 'arab-angka', subject: 'arab', darjah: 2, type: 'quiz', title: 'Angka Arab', icon: '١٢٣',
+      list: 'angkaArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah nombor ini?' },
     { id: 'bulan-islam', subject: 'arab', darjah: 3, type: 'order', title: 'Susun Bulan Islam', icon: '🌙',
       note: 'Susun 12 bulan Islam (Hijrah) mengikut turutan.',
       items: ['Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir', 'Jamadilawal', 'Jamadilakhir',
