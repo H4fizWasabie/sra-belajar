@@ -293,6 +293,33 @@ const CONTENT = {
       { darjah: 3, q: 'jam',    emoji: '⏰', a: 'جم' },
       { darjah: 3, q: 'gunting', emoji: '✂️', a: 'ݢونتيڠ' },
       { darjah: 3, q: 'cawan',  emoji: '☕', a: 'چاون' },
+      // Darjah 3 (tambahan): berakhir ق / ک, diftong (au, ai), tiga suku kata
+      { darjah: 3, q: 'kotak',   emoji: '📦', a: 'کوتق' },
+      { darjah: 3, q: 'anak',    emoji: '👶', a: 'انق' },
+      { darjah: 3, q: 'kek',     emoji: '🎂', a: 'کيک' },
+      { darjah: 3, q: 'trak',    emoji: '🚚', a: 'ترک' },
+      { darjah: 3, q: 'pulau',   emoji: '🏝️', a: 'ڤولاو' },
+      { darjah: 3, q: 'kerbau',  emoji: '🐃', a: 'کرباو' },
+      { darjah: 3, q: 'pantai',  emoji: '🏖️', a: 'ڤنتاي' },
+      { darjah: 3, q: 'sungai',  emoji: '🏞️', a: 'سوڠاي' },
+      { darjah: 3, q: 'pisau',   emoji: '🔪', a: 'ڤيساو' },
+      { darjah: 3, q: 'kedai',   emoji: '🏪', a: 'کداي' },
+      { darjah: 3, q: 'tupai',   emoji: '🐿️', a: 'توڤاي' },
+      { darjah: 3, q: 'limau',   emoji: '🍋', a: 'ليماو' },
+      { darjah: 3, q: 'kelawar', emoji: '🦇', a: 'کلاور' },
+      { darjah: 3, q: 'bendera', emoji: '🚩', a: 'بنديرا' },
+      { darjah: 3, q: 'cermin',  emoji: '🪞', a: 'چرمين' },
+      { darjah: 3, q: 'semut',   emoji: '🐜', a: 'سموت' },
+      { darjah: 3, q: 'tikus',   emoji: '🐭', a: 'تيکوس' },
+      { darjah: 3, q: 'ketam',   emoji: '🦀', a: 'کتم' },
+      { darjah: 3, q: 'sotong',  emoji: '🦑', a: 'سوتوڠ' },
+      { darjah: 3, q: 'lebah',   emoji: '🐝', a: 'لبه' },
+      { darjah: 3, q: 'bawang',  emoji: '🧅', a: 'باوڠ' },
+      { darjah: 3, q: 'jagung',  emoji: '🌽', a: 'جاݢوڠ' },
+      { darjah: 3, q: 'lobak',   emoji: '🥕', a: 'لوبق' },
+      { darjah: 3, q: 'siput',   emoji: '🐌', a: 'سيڤوت' },
+      { darjah: 3, q: 'landak',  emoji: '🦔', a: 'لندق' },
+      { darjah: 3, q: 'monyet',  emoji: '🐒', a: 'موڽيت' },
       // Darjah 4+: kata pinjaman (Arab/Inggeris), huruf ۏ
       { darjah: 4, q: 'masjid', emoji: '🕌', a: 'مسجد' },
       { darjah: 4, q: 'Kaabah', emoji: '🕋', a: 'کعبة' },
@@ -536,6 +563,10 @@ const CONTENT = {
       { darjah: 3, q: 'Menepati janji',                          a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
       { darjah: 3, q: 'Memaafkan kawan yang meminta maaf',       a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
       { darjah: 3, q: 'Berbohong kepada ibu',                    a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 3, q: 'Mendoakan kawan yang sakit supaya cepat sembuh', a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 3, q: 'Bising semasa melawat orang sakit di hospital', a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 3, q: 'Memungkiri janji kepada kawan',            a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 3, q: 'Mengejek kawan yang tersilap',             a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
       { darjah: 4, q: 'Memberi salam apabila bertemu',           a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
       { darjah: 4, q: 'Membuat bising sehingga mengganggu jiran', a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
       { darjah: 4, q: 'Menolong kawan yang dalam kesusahan',     a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
@@ -760,6 +791,127 @@ const CONTENT = {
       { darjah: 6, q: 'جَدِيد', a: 'قَدِيم', makna: 'baharu / lama' },
       { darjah: 6, q: 'حَارّ',  a: 'بَارِد', makna: 'panas / sejuk' },
       { darjah: 6, q: 'كَثِير', a: 'قَلِيل', makna: 'banyak / sedikit' }
+    ],
+    /* ===================== TAMBAHAN DARJAH 3 ===================== */
+    // Tauhid D3: beriman kepada rasul, Nabi Muhammad khatam al-anbiya'
+    kisahRasul: [
+      { darjah: 3, q: 'Rasul yang pertama ialah...', a: 'Nabi Adam', wrong: ['Nabi Nuh', 'Nabi Idris', 'Nabi Ibrahim'] },
+      { darjah: 3, q: 'Rasul yang terakhir (khatam al-anbiya\') ialah...', a: 'Nabi Muhammad SAW', wrong: ['Nabi Isa', 'Nabi Musa', 'Nabi Yahya'] },
+      { darjah: 3, q: 'Nabi yang membina bahtera (kapal) yang besar', a: 'Nabi Nuh', wrong: ['Nabi Yunus', 'Nabi Musa', 'Nabi Hud'] },
+      { darjah: 3, q: 'Nabi yang dibakar tetapi api tidak membakarnya', a: 'Nabi Ibrahim', wrong: ['Nabi Ismail', 'Nabi Lut', 'Nabi Ishak'] },
+      { darjah: 3, q: 'Nabi yang ditelan oleh ikan besar', a: 'Nabi Yunus', wrong: ['Nabi Nuh', 'Nabi Musa', 'Nabi Yusuf'] },
+      { darjah: 3, q: 'Nabi yang tongkatnya membelah laut', a: 'Nabi Musa', wrong: ['Nabi Harun', 'Nabi Isa', 'Nabi Sulaiman'] },
+      { darjah: 3, q: 'Nabi yang memahami bahasa semut dan burung', a: 'Nabi Sulaiman', wrong: ['Nabi Daud', 'Nabi Yusuf', 'Nabi Saleh'] },
+      { darjah: 3, q: 'Nabi yang dapat melembutkan besi', a: 'Nabi Daud', wrong: ['Nabi Sulaiman', 'Nabi Musa', 'Nabi Ayub'] },
+      { darjah: 3, q: 'Nabi yang dimasukkan ke dalam perigi oleh adik-beradiknya', a: 'Nabi Yusuf', wrong: ['Nabi Yaakub', 'Nabi Yunus', 'Nabi Ismail'] },
+      { darjah: 3, q: 'Nabi yang sangat sabar ketika diuji dengan penyakit', a: 'Nabi Ayub', wrong: ['Nabi Yunus', 'Nabi Zakaria', 'Nabi Idris'] },
+      { darjah: 3, q: 'Nabi yang mukjizatnya seekor unta betina keluar dari batu', a: 'Nabi Saleh', wrong: ['Nabi Hud', 'Nabi Syuaib', 'Nabi Lut'] },
+      { darjah: 3, q: 'Nabi Ibrahim membina Kaabah bersama anaknya...', a: 'Nabi Ismail', wrong: ['Nabi Ishak', 'Nabi Yaakub', 'Nabi Lut'] },
+      { darjah: 3, q: 'Berapakah bilangan rasul yang wajib kita ketahui?', a: '25', wrong: ['5', '10', '20'] },
+      { darjah: 3, q: 'Berapakah bilangan rasul Ulul Azmi?', a: '5', wrong: ['4', '10', '25'] }
+    ],
+    // Rasul Ulul Azmi: Nabi Nuh, Ibrahim, Musa, Isa, Muhammad SAW
+    ululAzmi: [
+      { darjah: 3, q: 'Nabi Nuh',          a: 'Ulul Azmi', wrong: ['Bukan Ulul Azmi'] },
+      { darjah: 3, q: 'Nabi Ibrahim',      a: 'Ulul Azmi', wrong: ['Bukan Ulul Azmi'] },
+      { darjah: 3, q: 'Nabi Musa',         a: 'Ulul Azmi', wrong: ['Bukan Ulul Azmi'] },
+      { darjah: 3, q: 'Nabi Isa',          a: 'Ulul Azmi', wrong: ['Bukan Ulul Azmi'] },
+      { darjah: 3, q: 'Nabi Muhammad SAW', a: 'Ulul Azmi', wrong: ['Bukan Ulul Azmi'] },
+      { darjah: 3, q: 'Nabi Adam',         a: 'Bukan Ulul Azmi', wrong: ['Ulul Azmi'] },
+      { darjah: 3, q: 'Nabi Yusuf',        a: 'Bukan Ulul Azmi', wrong: ['Ulul Azmi'] },
+      { darjah: 3, q: 'Nabi Sulaiman',     a: 'Bukan Ulul Azmi', wrong: ['Ulul Azmi'] },
+      { darjah: 3, q: 'Nabi Yunus',        a: 'Bukan Ulul Azmi', wrong: ['Ulul Azmi'] }
+    ],
+
+    // Feqah D3: tayammum, azan dan iqamah, solat fardhu, solat berjemaah
+    feqah3: [
+      { darjah: 3, q: 'Tayammum menggunakan...', a: 'Debu tanah yang suci', wrong: ['Air sabun', 'Pasir pantai yang basah', 'Kain yang bersih'] },
+      { darjah: 3, q: 'Bilakah kita boleh bertayammum?', a: 'Apabila tiada air atau sakit yang tidak boleh terkena air', wrong: ['Apabila malas berwudhu', 'Apabila air terlalu sejuk', 'Apabila tergesa-gesa'] },
+      { darjah: 3, q: 'Anggota yang disapu ketika tayammum ialah...', a: 'Muka dan kedua tangan', wrong: ['Kepala dan kaki', 'Muka dan kaki', 'Seluruh badan'] },
+      { darjah: 3, q: 'Satu tayammum boleh digunakan untuk...', a: 'Satu solat fardhu sahaja', wrong: ['Semua solat dalam sehari', 'Dua solat fardhu', 'Seminggu'] },
+      { darjah: 3, q: 'Sahabat yang pertama melaungkan azan ialah...', a: 'Bilal bin Rabah', wrong: ['Abu Bakar as-Siddiq', 'Umar al-Khattab', 'Ali bin Abi Talib'] },
+      { darjah: 3, q: 'Orang yang melaungkan azan dipanggil...', a: 'Muazzin (bilal)', wrong: ['Imam', 'Makmum', 'Khatib'] },
+      { darjah: 3, q: 'Iqamah dilaungkan...', a: 'Sebelum solat dimulakan', wrong: ['Selepas solat', 'Ketika masuk waktu', 'Pada waktu tengah malam'] },
+      { darjah: 3, q: 'Lafaz "As-solatu khairun minan naum" ditambah dalam azan...', a: 'Subuh', wrong: ['Zohor', 'Maghrib', 'Isyak'] },
+      { darjah: 3, q: 'Orang yang mengetuai solat berjemaah dipanggil...', a: 'Imam', wrong: ['Makmum', 'Muazzin', 'Khatib'] },
+      { darjah: 3, q: 'Orang yang mengikut imam dipanggil...', a: 'Makmum', wrong: ['Imam', 'Muazzin', 'Bilal'] },
+      { darjah: 3, q: 'Solat berjemaah lebih baik daripada solat seorang diri sebanyak...', a: '27 darjat', wrong: ['2 darjat', '10 darjat', '100 darjat'] },
+      { darjah: 3, q: 'Solat berjemaah paling sedikit memerlukan...', a: '2 orang', wrong: ['3 orang', '5 orang', '40 orang'] },
+      { darjah: 3, q: 'Jika hanya seorang makmum lelaki, dia berdiri di...', a: 'Sebelah kanan imam', wrong: ['Sebelah kiri imam', 'Hadapan imam', 'Jauh di belakang imam'] },
+      { darjah: 3, q: 'Waktu solat Subuh bermula apabila...', a: 'Terbit fajar sadiq', wrong: ['Terbit matahari', 'Matahari tegak di atas kepala', 'Terbenam matahari'] },
+      { darjah: 3, q: 'Waktu solat Zohor bermula apabila...', a: 'Matahari tergelincir', wrong: ['Terbit fajar', 'Terbenam matahari', 'Hilang mega merah'] },
+      { darjah: 3, q: 'Waktu solat Maghrib bermula apabila...', a: 'Terbenam matahari', wrong: ['Terbit matahari', 'Matahari tergelincir', 'Tengah malam'] }
+    ],
+
+    // Akhlak D3: ziarah, bercakap benar, sabar, berani, menepati janji, malu, pemaaf
+    akhlak3: [
+      { darjah: 3, q: 'Ali mengaku dialah yang memecahkan pinggan.', a: 'Bercakap benar', wrong: ['Pemaaf', 'Berani', 'Menepati janji'] },
+      { darjah: 3, q: 'Aminah datang tepat pada masa yang dia janjikan.', a: 'Menepati janji', wrong: ['Sabar', 'Bercakap benar', 'Pemaaf'] },
+      { darjah: 3, q: 'Siti tidak membalas walaupun kawannya mengejeknya.', a: 'Sabar', wrong: ['Berani', 'Malu', 'Menepati janji'] },
+      { darjah: 3, q: 'Ahmad memaafkan kawan yang terlanggarnya.', a: 'Pemaaf', wrong: ['Berani', 'Bercakap benar', 'Malu'] },
+      { darjah: 3, q: 'Zara menegur kawannya yang membuang sampah dengan cara yang baik.', a: 'Berani', wrong: ['Malu', 'Sabar', 'Pemaaf'] },
+      { darjah: 3, q: 'Hana menutup aurat dan tidak menjerit di tempat awam.', a: 'Malu', wrong: ['Berani', 'Sabar', 'Bercakap benar'] },
+      { darjah: 3, q: 'Imran melawat kawannya yang sakit di hospital.', a: 'Menziarahi orang sakit', wrong: ['Menepati janji', 'Berani', 'Malu'] },
+      { darjah: 3, q: 'Nabi Muhammad SAW memaafkan penduduk Taif yang melontar baginda.', a: 'Pemaaf', wrong: ['Malu', 'Berani', 'Menepati janji'] }
+    ],
+
+    // Tajwid D3: nun & mim bersyaddah, lam jalalah, isti'azah, basmalah, makhraj, rasm Uthmani
+    tajwid3: [
+      { darjah: 3, q: 'Nun atau mim yang bersyaddah dibaca dengan...', a: 'Dengung (ghunnah)', wrong: ['Pantulan (qalqalah)', 'Tanpa dengung', 'Dipanjangkan 6 harakat'] },
+      { darjah: 3, q: 'Lam jalalah (lafaz Allah) selepas baris atas atau hadapan dibaca...', a: 'Tebal (tafkhim)', wrong: ['Nipis (tarqiq)', 'Berdengung', 'Dengan qalqalah'] },
+      { darjah: 3, q: 'Lam jalalah (lafaz Allah) selepas baris bawah dibaca...', a: 'Nipis (tarqiq)', wrong: ['Tebal (tafkhim)', 'Berdengung', 'Dengan qalqalah'] },
+      { darjah: 3, q: "Bacaan isti'azah ialah...", a: "A'uzubillahi minasy syaitanir rajim", wrong: ['Bismillahirrahmanirrahim', 'Alhamdulillah', 'Subhanallah'] },
+      { darjah: 3, q: 'Basmalah ialah bacaan...', a: 'Bismillahirrahmanirrahim', wrong: ["A'uzubillahi minasy syaitanir rajim", 'Allahu Akbar', 'Astaghfirullah'] },
+      { darjah: 3, q: 'Surah yang tidak dimulakan dengan basmalah ialah...', a: 'At-Taubah', wrong: ['Al-Fatihah', 'Al-Ikhlas', 'Yasin'] },
+      { darjah: 3, q: 'Makhraj ialah...', a: 'Tempat keluar huruf', wrong: ['Panjang bacaan', 'Nama baris', 'Tanda berhenti'] },
+      { darjah: 3, q: 'Huruf ء ه ع ح غ خ keluar dari...', a: 'Kerongkong', wrong: ['Bibir', 'Hidung', 'Hujung lidah'] },
+      { darjah: 3, q: 'Huruf ب م و keluar dari...', a: 'Bibir', wrong: ['Kerongkong', 'Hidung', 'Pangkal lidah'] },
+      { darjah: 3, q: 'Rasm Uthmani dinamakan sempena Khalifah...', a: 'Uthman bin Affan', wrong: ['Abu Bakar as-Siddiq', 'Umar al-Khattab', 'Ali bin Abi Talib'] }
+    ],
+
+    // Sirah D3: nasab, kelahiran, akhlak, pekerjaan, perkahwinan, rumah tangga
+    sirah3: [
+      { darjah: 3, q: 'Tentera bergajah yang mahu meruntuhkan Kaabah diketuai oleh...', a: 'Abrahah', wrong: ['Abu Jahal', 'Abu Lahab', 'Firaun'] },
+      { darjah: 3, q: 'Burung yang dihantar Allah untuk memusnahkan tentera bergajah ialah burung...', a: 'Ababil', wrong: ['Hud-hud', 'Merpati', 'Helang'] },
+      { darjah: 3, q: 'Bapa Nabi, Abdullah, wafat ketika Nabi...', a: 'Masih dalam kandungan', wrong: ['Berusia 6 tahun', 'Berusia 8 tahun', 'Berusia 25 tahun'] },
+      { darjah: 3, q: 'Ibu Nabi, Aminah, wafat ketika Nabi berusia...', a: '6 tahun', wrong: ['2 tahun', '8 tahun', '12 tahun'] },
+      { darjah: 3, q: 'Datuk Nabi, Abdul Muttalib, wafat ketika Nabi berusia...', a: '8 tahun', wrong: ['6 tahun', '12 tahun', '25 tahun'] },
+      { darjah: 3, q: 'Semasa kecil, Nabi bekerja sebagai...', a: 'Pengembala kambing', wrong: ['Nelayan', 'Petani', 'Tukang kayu'] },
+      { darjah: 3, q: 'Semasa dewasa, Nabi bekerja sebagai...', a: 'Peniaga', wrong: ['Nelayan', 'Tukang besi', 'Petani'] },
+      { darjah: 3, q: 'Nabi membawa barang dagangan Siti Khadijah ke negeri...', a: 'Syam', wrong: ['Yaman', 'Habsyah', 'Mesir'] },
+      { darjah: 3, q: 'Nabi digelar Al-Amin yang bermaksud...', a: 'Orang yang dipercayai', wrong: ['Orang yang kuat', 'Orang yang kaya', 'Orang yang pandai'] },
+      { darjah: 3, q: 'Nabi berkahwin dengan Siti Khadijah ketika baginda berusia...', a: '25 tahun', wrong: ['20 tahun', '40 tahun', '63 tahun'] },
+      { darjah: 3, q: 'Anak perempuan Nabi yang berkahwin dengan Saidina Ali ialah...', a: 'Fatimah az-Zahra', wrong: ['Zainab', 'Ruqayyah', 'Ummu Kalthum'] },
+      { darjah: 3, q: 'Peristiwa pembelahan dada Nabi berlaku semasa baginda tinggal bersama...', a: 'Halimatus Saadiah', wrong: ['Aminah', 'Abu Talib', 'Siti Khadijah'] }
+    ],
+
+    // Bahasa Arab D3: alatan dapur, muzakkar/muannath, mufrad/muthanna/jamak
+    dapurArab: [
+      { darjah: 3, q: 'مِلْعَقَة', emoji: '🥄', a: 'sudu' },
+      { darjah: 3, q: 'شَوْكَة',  emoji: '🍴', a: 'garpu' },
+      { darjah: 3, q: 'سِكِّين',  emoji: '🔪', a: 'pisau' },
+      { darjah: 3, q: 'كُوب',     emoji: '🥛', a: 'gelas' },
+      { darjah: 3, q: 'صَحْن',    emoji: '🍽️', a: 'pinggan' },
+      { darjah: 3, q: 'قِدْر',    emoji: '🍲', a: 'periuk' }
+    ],
+    jantinaArab: [
+      { darjah: 3, q: 'مُدَرِّس',   a: 'Muzakkar (lelaki)',   wrong: ['Muannath (perempuan)'] },
+      { darjah: 3, q: 'مُدَرِّسَة',  a: 'Muannath (perempuan)', wrong: ['Muzakkar (lelaki)'] },
+      { darjah: 3, q: 'طَالِب',     a: 'Muzakkar (lelaki)',   wrong: ['Muannath (perempuan)'] },
+      { darjah: 3, q: 'طَالِبَة',    a: 'Muannath (perempuan)', wrong: ['Muzakkar (lelaki)'] },
+      { darjah: 3, q: 'مُسْلِم',    a: 'Muzakkar (lelaki)',   wrong: ['Muannath (perempuan)'] },
+      { darjah: 3, q: 'مُسْلِمَة',   a: 'Muannath (perempuan)', wrong: ['Muzakkar (lelaki)'] }
+    ],
+    bilanganArab: [
+      { darjah: 3, q: 'كِتَاب',      a: 'Mufrad (satu)',    wrong: ['Muthanna (dua)', 'Jamak (ramai)'] },
+      { darjah: 3, q: 'كِتَابَانِ',   a: 'Muthanna (dua)',   wrong: ['Mufrad (satu)', 'Jamak (ramai)'] },
+      { darjah: 3, q: 'كُتُب',       a: 'Jamak (ramai)',    wrong: ['Mufrad (satu)', 'Muthanna (dua)'] },
+      { darjah: 3, q: 'مُسْلِم',     a: 'Mufrad (satu)',    wrong: ['Muthanna (dua)', 'Jamak (ramai)'] },
+      { darjah: 3, q: 'مُسْلِمَانِ',  a: 'Muthanna (dua)',   wrong: ['Mufrad (satu)', 'Jamak (ramai)'] },
+      { darjah: 3, q: 'مُسْلِمُونَ',  a: 'Jamak (ramai)',    wrong: ['Mufrad (satu)', 'Muthanna (dua)'] },
+      { darjah: 3, q: 'قَلَم',       a: 'Mufrad (satu)',    wrong: ['Muthanna (dua)', 'Jamak (ramai)'] },
+      { darjah: 3, q: 'قَلَمَانِ',    a: 'Muthanna (dua)',   wrong: ['Mufrad (satu)', 'Jamak (ramai)'] },
+      { darjah: 3, q: 'أَقْلَام',     a: 'Jamak (ramai)',    wrong: ['Mufrad (satu)', 'Muthanna (dua)'] }
     ]
   },
 
@@ -937,7 +1089,27 @@ const CONTENT = {
     { id: 'arab-dhamir', subject: 'arab', darjah: 5, type: 'quiz', title: 'Dhamir (Kata Ganti)', icon: '🙋',
       list: 'dhamirArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah maksud dhamir ini?' },
     { id: 'arab-lawan', subject: 'arab', darjah: 6, type: 'quiz', title: 'Lawan Kata', icon: '↔️',
-      list: 'lawanArab', prompt: 'text', qLang: 'ar', aLang: 'ar', ask: 'Apakah lawan kata ini?' }
+      list: 'lawanArab', prompt: 'text', qLang: 'ar', aLang: 'ar', ask: 'Apakah lawan kata ini?' },
+
+    /* ---- Tambahan Darjah 3 ---- */
+    { id: 'kisah-rasul', subject: 'akidah', darjah: 3, type: 'quiz', title: 'Kisah Para Rasul', icon: '📜',
+      list: 'kisahRasul', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'ulul-azmi', subject: 'akidah', darjah: 3, type: 'quiz', title: 'Rasul Ulul Azmi', icon: '💪',
+      list: 'ululAzmi', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Adakah rasul ini Ulul Azmi?' },
+    { id: 'feqah3', subject: 'ibadah', darjah: 3, type: 'quiz', title: 'Tayammum, Azan & Solat Berjemaah', icon: '🕌',
+      list: 'feqah3', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'akhlak3', subject: 'akhlak', darjah: 3, type: 'quiz', title: 'Akhlak Terpuji Apakah Ini?', icon: '🌷',
+      list: 'akhlak3', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Akhlak terpuji apakah yang ditunjukkan?' },
+    { id: 'tajwid3', subject: 'quran', darjah: 3, type: 'quiz', title: 'Asas Tajwid', icon: '📘',
+      list: 'tajwid3', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'sirah3', subject: 'sirah', darjah: 3, type: 'quiz', title: 'Kehidupan Awal Nabi', icon: '🐑',
+      list: 'sirah3', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'arab-dapur', subject: 'arab', darjah: 3, type: 'quiz', title: 'Di Dapur', icon: '🍳',
+      list: 'dapurArab', reverse: true, prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Arab untuk benda ini.' },
+    { id: 'arab-jantina', subject: 'arab', darjah: 3, type: 'quiz', title: 'Muzakkar atau Muannath?', icon: '👦👧',
+      list: 'jantinaArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Perkataan ini muzakkar atau muannath?' },
+    { id: 'arab-bilangan', subject: 'arab', darjah: 3, type: 'quiz', title: 'Mufrad, Muthanna atau Jamak?', icon: '🔢',
+      list: 'bilanganArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Perkataan ini mufrad, muthanna atau jamak?' }
   ]
 };
 
