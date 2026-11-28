@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar Bersama - SRA Darjah 1 hingga 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF4DD; --ink:#3A2618; --soft:#5B4636; --line:#E5CFAE;
+  --primary:#C2410C; --primary-dk:#9A3412; --focus:#1D4ED8;
+  --good:#2B8A3E; --good-bg:#D3F9D8;
+  --latin:'Nunito','Trebuchet MS','Segoe UI',system-ui,sans-serif;
+  --arab:'Noto Naskh Arabic','Amiri','Scheherazade New','Traditional Arabic','Geeza Pro',serif;
+}
+*{box-sizing:border-box}
+html{font-size:18px}
+body{
+  margin:0;color:var(--ink);font-family:var(--latin);font-weight:600;line-height:1.4;
+  background:var(--bg) radial-gradient(circle at 1px 1px,#F6DFB0 2px,transparent 2.5px) 0 0/28px 28px;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+.ar{font-family:var(--arab);line-height:1.9;font-weight:400}
+header.brand{text-align:center;padding:14px 16px 0;font-weight:800;color:var(--primary-dk);font-size:1.05rem;letter-spacing:.02em}
+#app{flex:1;width:100%;max-width:760px;margin:0 auto;padding:12px 16px 24px}
+#app:focus{outline:none}
+h1{font-size:1.9rem;line-height:1.2;margin:.4em 0 .2em;font-weight:800}
+h2{font-size:1.25rem;margin:.8em 0 .4em;font-weight:800}
+p{margin:.3em 0}
+.sub{color:var(--soft);margin-bottom:1rem}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+
+/* buttons */
+.btn{
+  min-height:56px;padding:10px 20px;font:800 1.1rem var(--latin);color:var(--ink);
+  background:#fff;border:3px solid var(--line);border-radius:20px;box-shadow:0 4px 0 var(--line);
+  cursor:pointer;touch-action:manipulation;transition:transform .08s,box-shadow .08s;
+}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary-dk);box-shadow:0 4px 0 var(--primary-dk)}
+.btn.primary:active:not(:disabled){box-shadow:0 1px 0 var(--primary-dk)}
+.speak{min-width:56px;padding:10px 14px;font-size:1.5rem}
+.speak[hidden],[hidden]{display:none!important}
+.row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:16px 0}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.stars{display:inline-block;background:#fff;border:3px solid #F59F00;border-radius:999px;padding:6px 14px;font-weight:800}
+.stars.pop{animation:pop .5s}
+
+/* home */
+.darjah{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.darjah .btn{padding:0;font-size:1.3rem;min-width:0}
+.darjah .btn[aria-pressed="true"]{background:var(--primary);color:#fff;border-color:var(--primary-dk);box-shadow:0 4px 0 var(--primary-dk)}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+.tile{
+  min-height:160px;border-radius:28px;border:4px solid var(--c);background:var(--t);color:var(--ink);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;
+  font:800 1.3rem var(--latin);cursor:pointer;box-shadow:0 5px 0 var(--c);touch-action:manipulation;
+}
+.tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--c)}
+.tile .ico{font-size:3rem;line-height:1.3}
+.tile .ico.ar{font-size:3.4rem;line-height:1.3}
+.tile .stars{font-size:1rem;padding:2px 12px}
+.acts{display:grid;gap:14px;margin-top:12px}
+.act{display:flex;align-items:center;gap:14px;text-align:left;width:100%;min-height:76px;font-size:1.2rem}
+.act .ico{font-size:2rem}
+.act small{display:block;font-weight:600;color:var(--soft);font-size:.8rem}
+
+/* flashcard */
+.card{position:relative;width:100%;min-height:300px;perspective:900px;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+.face{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  border-radius:32px;border:4px solid #F59F00;background:#fff;box-shadow:0 6px 0 #F59F00;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s;
+}
+.face.back{transform:rotateY(180deg);background:#FFF0B8;font-size:3.6rem;font-weight:800;color:var(--ink)}
+.card.flipped .front{transform:rotateY(180deg)}
+.card.flipped .back{transform:rotateY(0)}
+.face .big{font-size:8.5rem;line-height:1.5;color:var(--ink)}
+.face .back-txt{font-size:3.6rem;font-weight:800}
+.count{text-align:center;color:var(--soft)}
+
+/* quiz */
+.progress{color:var(--soft);text-align:center;margin:6px 0}
+.ask{text-align:center;font-size:1.2rem;font-weight:800;margin:6px 0 10px}
+.promptbox{display:flex;align-items:center;justify-content:center;gap:12px;min-height:150px;
+  background:#fff;border:4px solid var(--line);border-radius:28px;padding:10px;margin-bottom:16px}
+.pbig{font-size:5.5rem;line-height:1.6}
+.ptxt{font-size:2rem;font-weight:800;text-align:center}
+.ptxt.ar{font-size:3.4rem;font-weight:400}
+.emoji{font-size:5.5rem;line-height:1.3}
+.swatch{width:130px;height:110px;border-radius:24px;border:4px solid var(--ink)}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.choice{min-height:84px;font-size:1.25rem}
+.choice.ar,.choice .ar{font-size:2.2rem}
+.choice.wrong:disabled{background:#EFE7DC;color:#6B5444;border-style:dashed;box-shadow:none}
+.choice.right:disabled{background:var(--good-bg);border-color:var(--good);color:#1B4D26;box-shadow:0 4px 0 var(--good)}
+.msg{min-height:2em;text-align:center;font-size:1.25rem;font-weight:800;color:var(--primary-dk);margin:12px 0 0}
+
+/* ordering */
+.placed{list-style:none;counter-reset:n;margin:8px 0 16px;padding:0;display:grid;gap:10px;min-height:60px;
+  border:4px dashed var(--line);border-radius:24px;padding:12px;background:rgba(255,255,255,.6)}
+.placed:empty::before{content:"Susunan kamu akan muncul di sini";color:var(--soft);text-align:center}
+.placed li{counter-increment:n;display:flex;align-items:center;gap:12px;background:var(--good-bg);border:3px solid var(--good);
+  border-radius:18px;padding:10px 14px;font-weight:800;animation:pop .4s}
+.placed li::before{content:counter(n);flex:none;width:2em;height:2em;border-radius:50%;background:var(--good);color:#fff;
+  display:flex;align-items:center;justify-content:center}
+.pool{display:grid;gap:12px}
+.pool .btn{text-align:left;min-height:64px}
+.shake{animation:shake .4s}
+
+/* tracing */
+.pad{position:relative;width:100%;max-width:420px;aspect-ratio:1/1;margin:8px auto;background:#fff;border:4px dashed #F59F00;border-radius:28px;overflow:hidden}
+.ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:min(62vw,260px);line-height:1;color:#EADBC8;pointer-events:none;user-select:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.cap{display:flex;align-items:center;justify-content:center;gap:12px}
+
+/* celebration */
+.cele{text-align:center;background:#fff;border:4px solid #F59F00;border-radius:28px;padding:18px;margin-top:16px;animation:pop .5s}
+.cele .big-emoji{font-size:4rem;margin:0}
+.confetti{position:fixed;top:-2rem;font-size:1.8rem;pointer-events:none;z-index:9;animation:fall linear forwards}
+
+footer{text-align:center;padding:14px 16px 22px;color:var(--soft);font-size:.9rem}
+footer .btn{min-height:44px;font-size:.9rem;padding:6px 14px;margin-top:8px;border-radius:14px}
+
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (max-width:420px){
+  html{font-size:17px}
+  .face .big{font-size:7.5rem}
+  .choice{font-size:1.1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .confetti{display:none}
+}
+</style>
+</head>
+<body>
+<header class="brand">🌙 Belajar Bersama ✨</header>
+<main id="app" tabindex="-1"></main>
+<footer>
+  <p>Kandungan ini perlu disemak oleh ibu bapa / ustazah.</p>
+  <button class="btn" id="reset" type="button">Set semula</button>
+</footer>
+<noscript><p style="text-align:center">Sila hidupkan JavaScript untuk menggunakan laman ini.</p></noscript>
+
+<script>
+/* ==========================================================================
+   KANDUNGAN / CONTENT  (ibu bapa boleh ubah di sini sahaja)
+   --------------------------------------------------------------------------
+   subjects    : senarai subjek di skrin utama (id dipakai untuk bintang).
+   lists       : senarai item. Setiap item ada:
+                   darjah : darjah minimum (1-6) item ini muncul
+                   q      : teks soalan / bahagian depan
+                   a      : jawapan / bahagian belakang
+                   emoji  : (pilihan) gambar emoji untuk soalan
+                   color  : (pilihan) warna untuk soalan warna
+                   wrong  : (pilihan) jawapan salah khas untuk soalan ini
+   activities  : senarai aktiviti. Setiap aktiviti ada:
+                   id, subject, title, icon, note (pilihan)
+                   darjah : darjah minimum aktiviti ini muncul
+                   type   : 'flash' (kad) | 'quiz' (kuiz 4 pilihan)
+                            | 'order' (susun) | 'trace' (lukis huruf)
+                   list   : nama senarai dalam "lists" (flash/quiz/trace)
+                   items  : (type 'order') senarai teks mengikut susunan BETUL
+                   qLang / aLang : 'ar' (Arab/Jawi, kanan-ke-kiri) atau 'ms'
+                   prompt : 'text' | 'emoji' | 'color'  (jenis soalan kuiz)
+                   ask    : arahan di atas soalan kuiz
+                   extra  : (pilihan) pilihan jawapan salah tambahan
+                   speak  : 'q' | 'a'  teks yang disebut butang pembesar suara
+                   speakLang : 'ms' | 'ar'
+                   reverse : true = tunjuk jawapan sebagai soalan
+                   answer  : medan lain sebagai jawapan (cth. 'lawan')
+   Tiada ayat Al-Quran dalam kandungan ini.
+   ========================================================================== */
+const CONTENT = {
+  // Darjah setiap tajuk mengikut Sukatan KSRA JAIS (Bahagian Pendidikan Islam JAIS).
+  // id subjek jangan diubah (bintang disimpan mengikut id).
+  subjects: [
+    { id: 'jawi',    name: 'Jawi',              icon: 'ب',  arabicIcon: true, color: '#F59F00', tint: '#FFE9B8' },
+    { id: 'akidah',  name: 'Tauhid',            icon: '🕌', color: '#2F9E44', tint: '#D3F0CC' },
+    { id: 'ibadah',  name: 'Feqah',             icon: '🤲', color: '#1C7ED6', tint: '#CFE6FB' },
+    { id: 'akhlak',  name: 'Akhlak',            icon: '💖', color: '#E8590C', tint: '#FFE0CC' },
+    { id: 'quran',   name: 'Hafazan & Tajwid',  icon: '📖', color: '#0C8599', tint: '#C5F0F5' },
+    { id: 'sirah',   name: 'Sirah',             icon: '🐪', color: '#9C36B5', tint: '#EBD8F5' },
+    { id: 'arab',    name: 'Bahasa Arab',       icon: 'ع',  arabicIcon: true, color: '#D6336C', tint: '#FFD3E2' }
+  ],
+
+  lists: {
+    /* ============================ JAWI ============================ */
+    // 37 huruf Jawi, mengikut susunan
+    jawiHuruf: [
+      { darjah: 1, q: 'ا', a: 'alif' },
+      { darjah: 1, q: 'ب', a: 'ba' },
+      { darjah: 1, q: 'ت', a: 'ta' },
+      { darjah: 1, q: 'ث', a: 'sa' },
+      { darjah: 1, q: 'ج', a: 'jim' },
+      { darjah: 1, q: 'چ', a: 'ca' },
+      { darjah: 1, q: 'ح', a: 'ha' },
+      { darjah: 1, q: 'خ', a: 'kha' },
+      { darjah: 1, q: 'د', a: 'dal' },
+      { darjah: 1, q: 'ذ', a: 'zal' },
+      { darjah: 1, q: 'ر', a: 'ra' },
+      { darjah: 1, q: 'ز', a: 'zai' },
+      { darjah: 1, q: 'س', a: 'sin' },
+      { darjah: 1, q: 'ش', a: 'syin' },
+      { darjah: 1, q: 'ص', a: 'sad' },
+      { darjah: 1, q: 'ض', a: 'dad' },
+      { darjah: 1, q: 'ط', a: 'ta' },
+      { darjah: 1, q: 'ظ', a: 'za' },
+      { darjah: 1, q: 'ع', a: 'ain' },
+      { darjah: 1, q: 'غ', a: 'ghain' },
+      { darjah: 1, q: 'ڠ', a: 'nga' },
+      { darjah: 1, q: 'ف', a: 'fa' },
+      { darjah: 1, q: 'ڤ', a: 'pa' },
+      { darjah: 1, q: 'ق', a: 'qaf' },
+      { darjah: 1, q: 'ک', a: 'kaf' },
+      { darjah: 1, q: 'ݢ', a: 'ga' },
+      { darjah: 1, q: 'ل', a: 'lam' },
+      { darjah: 1, q: 'م', a: 'mim' },
+      { darjah: 1, q: 'ن', a: 'nun' },
+      { darjah: 1, q: 'و', a: 'wau' },
+      { darjah: 1, q: 'ۏ', a: 'va' },
+      { darjah: 1, q: 'ه', a: 'ha' },
+      { darjah: 1, q: 'ة', a: 'ta marbutah' },
+      { darjah: 1, q: 'ء', a: 'hamzah' },
+      { darjah: 1, q: 'ي', a: 'ya' },
+      { darjah: 1, q: 'ى', a: 'ye' },
+      { darjah: 1, q: 'ڽ', a: 'nya' }
+    ],
+
+    // emoji -> perkataan Jawi (q = ejaan Rumi). Ejaan disemak dengan rujukan DBP.
+    jawiPerkataan: [
+      { darjah: 2, q: 'buku',   emoji: '📖', a: 'بوکو' },
+      { darjah: 2, q: 'ibu',    emoji: '👩', a: 'ايبو' },
+      { darjah: 2, q: 'ikan',   emoji: '🐟', a: 'ايکن' },
+      { darjah: 2, q: 'rumah',  emoji: '🏠', a: 'رومه' },
+      { darjah: 2, q: 'makan',  emoji: '🍽️', a: 'ماکن' },
+      { darjah: 2, q: 'kucing', emoji: '🐱', a: 'کوچيڠ' },
+      { darjah: 2, q: 'mata',   emoji: '👁️', a: 'مات' },
+      { darjah: 2, q: 'kaki',   emoji: '🦶', a: 'کاکي' },
+      { darjah: 2, q: 'nasi',   emoji: '🍚', a: 'ناسي' },
+      { darjah: 2, q: 'guru',   emoji: '👩‍🏫', a: 'ݢورو' },
+      { darjah: 2, q: 'ayam',   emoji: '🐔', a: 'ايم' },
+      { darjah: 2, q: 'itik',   emoji: '🦆', a: 'ايتيق' },
+      { darjah: 2, q: 'lembu',  emoji: '🐄', a: 'لمبو' },
+      { darjah: 2, q: 'kambing', emoji: '🐐', a: 'کمبيڠ' },
+      { darjah: 2, q: 'gajah',  emoji: '🐘', a: 'ݢاجه' },
+      { darjah: 2, q: 'epal',   emoji: '🍎', a: 'ايڤل' },
+      { darjah: 2, q: 'pisang', emoji: '🍌', a: 'ڤيسڠ' },
+      { darjah: 2, q: 'bola',   emoji: '⚽', a: 'بولا' },
+      { darjah: 2, q: 'kereta', emoji: '🚗', a: 'کريتا' },
+      { darjah: 2, q: 'bunga',  emoji: '🌸', a: 'بوڠا' },
+      { darjah: 2, q: 'pokok',  emoji: '🌳', a: 'ڤوکوق' },
+      { darjah: 2, q: 'bulan',  emoji: '🌙', a: 'بولن' },
+      { darjah: 2, q: 'matahari', emoji: '☀️', a: 'ماتاهاري' },
+      { darjah: 2, q: 'hidung', emoji: '👃', a: 'هيدوڠ' },
+      { darjah: 2, q: 'telinga', emoji: '👂', a: 'تليڠا' },
+      { darjah: 2, q: 'tangan', emoji: '✋', a: 'تاڠن' },
+      { darjah: 2, q: 'gigi',   emoji: '🦷', a: 'ݢيݢي' },
+      { darjah: 2, q: 'ayah',   emoji: '👨', a: 'ايه' },
+      { darjah: 2, q: 'adik',   emoji: '🧒', a: 'اديق' },
+      { darjah: 2, q: 'kakak',  emoji: '👧', a: 'کاکق' },
+      { darjah: 2, q: 'nenek',  emoji: '👵', a: 'نينيق' },
+      { darjah: 2, q: 'pintu',  emoji: '🚪', a: 'ڤينتو' },
+      { darjah: 2, q: 'kerusi', emoji: '🪑', a: 'کروسي' },
+      { darjah: 2, q: 'beg',    emoji: '🎒', a: 'بيݢ' },
+      { darjah: 2, q: 'susu',   emoji: '🥛', a: 'سوسو' },
+      { darjah: 2, q: 'roti',   emoji: '🍞', a: 'روتي' },
+      { darjah: 2, q: 'telur',  emoji: '🥚', a: 'تلور' },
+      { darjah: 2, q: 'api',    emoji: '🔥', a: 'اڤي' },
+      { darjah: 2, q: 'payung', emoji: '☂️', a: 'ڤايوڠ' },
+      // Darjah 3: tiga suku kata, ng/ny/ca, perkataan berganda (٢)
+      { darjah: 3, q: 'kelapa', emoji: '🥥', a: 'کلاڤ' },
+      { darjah: 3, q: 'nanas',  emoji: '🍍', a: 'نانس' },
+      { darjah: 3, q: 'harimau', emoji: '🐅', a: 'هريماو' },
+      { darjah: 3, q: 'kura-kura', emoji: '🐢', a: 'کورا٢' },
+      { darjah: 3, q: 'rama-rama', emoji: '🦋', a: 'راما٢' },
+      { darjah: 3, q: 'burung', emoji: '🐦', a: 'بوروڠ' },
+      { darjah: 3, q: 'katak',  emoji: '🐸', a: 'کاتق' },
+      { darjah: 3, q: 'pensel', emoji: '✏️', a: 'ڤينسيل' },
+      { darjah: 3, q: 'basikal', emoji: '🚲', a: 'باسيکل' },
+      { darjah: 3, q: 'bintang', emoji: '⭐', a: 'بينتڠ' },
+      { darjah: 3, q: 'hujan',  emoji: '🌧️', a: 'هوجن' },
+      { darjah: 3, q: 'pelangi', emoji: '🌈', a: 'ڤلاڠي' },
+      { darjah: 3, q: 'kasut',  emoji: '👟', a: 'کاسوت' },
+      { darjah: 3, q: 'baju',   emoji: '👕', a: 'باجو' },
+      { darjah: 3, q: 'jam',    emoji: '⏰', a: 'جم' },
+      { darjah: 3, q: 'gunting', emoji: '✂️', a: 'ݢونتيڠ' },
+      { darjah: 3, q: 'cawan',  emoji: '☕', a: 'چاون' },
+      // Darjah 4+: kata pinjaman (Arab/Inggeris), huruf ۏ
+      { darjah: 4, q: 'masjid', emoji: '🕌', a: 'مسجد' },
+      { darjah: 4, q: 'Kaabah', emoji: '🕋', a: 'کعبة' },
+      { darjah: 4, q: 'tasbih', emoji: '📿', a: 'تسبيح' },
+      { darjah: 4, q: 'doa',    emoji: '🤲', a: 'دعاء' },
+      { darjah: 4, q: 'unta',   emoji: '🐫', a: 'اونتا' },
+      { darjah: 4, q: 'lampu',  emoji: '💡', a: 'لمڤو' },
+      { darjah: 4, q: 'pelita', emoji: '🪔', a: 'ڤليتا' },
+      { darjah: 4, q: 'khemah', emoji: '⛺', a: 'خيمه' },
+      { darjah: 4, q: 'hadiah', emoji: '🎁', a: 'هديه' },
+      { darjah: 4, q: 'zirafah', emoji: '🦒', a: 'زرافه' },
+      { darjah: 4, q: 'televisyen', emoji: '📺', a: 'تيليۏيشن' },
+      { darjah: 4, q: 'telefon', emoji: '📱', a: 'تيليفون' },
+      { darjah: 4, q: 'komputer', emoji: '💻', a: 'کومڤوتر' },
+      { darjah: 4, q: 'kamera', emoji: '📷', a: 'کاميرا' }
+    ],
+
+    /* =========================== TAUHID =========================== */
+    // Sifat 20: q = sifat, a = maksud, lawan = sifat mustahil
+    sifat20: [
+      { darjah: 1, q: 'Wujud',                    a: 'Ada',                         lawan: "'Adam (tiada)" },
+      { darjah: 2, q: 'Qidam',                    a: 'Sedia (tiada permulaan)',     lawan: 'Huduth (baharu)' },
+      { darjah: 2, q: "Baqa'",                    a: 'Kekal (tiada kesudahan)',     lawan: "Fana' (binasa)" },
+      { darjah: 2, q: 'Mukhalafatuhu lil-hawadith', a: 'Bersalahan dengan yang baharu', lawan: 'Mumathalatuhu lil-hawadith (menyerupai yang baharu)' },
+      { darjah: 2, q: 'Qiyamuhu binafsihi',       a: 'Berdiri dengan sendiri',      lawan: 'Ihtiyajuhu li ghairihi (berhajat kepada yang lain)' },
+      { darjah: 2, q: 'Wahdaniyyah',              a: 'Esa',                         lawan: "Ta'addud (berbilang)" },
+      { darjah: 3, q: 'Qudrah',                   a: 'Berkuasa',                    lawan: "'Ajzun (lemah)" },
+      { darjah: 3, q: 'Iradah',                   a: 'Berkehendak',                 lawan: 'Karahah (terpaksa)' },
+      { darjah: 3, q: "'Ilmu",                    a: 'Mengetahui',                  lawan: 'Jahlun (jahil)' },
+      { darjah: 4, q: 'Hayat',                    a: 'Hidup',                       lawan: 'Maut (mati)' },
+      { darjah: 4, q: "Sama'",                    a: 'Mendengar',                   lawan: 'Summun (pekak)' },
+      { darjah: 4, q: 'Basar',                    a: 'Melihat',                     lawan: "'Umyun (buta)" },
+      { darjah: 4, q: 'Kalam',                    a: 'Berkata-kata',                lawan: 'Bukmun (bisu)' }
+    ],
+
+    // Malaikat yang wajib diketahui dan tugasnya
+    malaikat: [
+      { darjah: 2, q: 'Malaikat Jibril',  a: 'Menyampaikan wahyu' },
+      { darjah: 2, q: 'Malaikat Mikail',  a: 'Menurunkan hujan dan membahagikan rezeki' },
+      { darjah: 2, q: 'Malaikat Israfil', a: 'Meniup sangkakala' },
+      { darjah: 2, q: 'Malaikat Izrail',  a: 'Mencabut nyawa' },
+      { darjah: 2, q: 'Malaikat Munkar dan Nakir', a: 'Menyoal di alam kubur' },
+      { darjah: 2, q: 'Malaikat Raqib',   a: 'Mencatat amalan baik' },
+      { darjah: 2, q: 'Malaikat Atid',    a: 'Mencatat amalan buruk' },
+      { darjah: 2, q: 'Malaikat Malik',   a: 'Menjaga neraka' },
+      { darjah: 2, q: 'Malaikat Ridwan',  a: 'Menjaga syurga' }
+    ],
+
+    // 4 kitab dan rasul
+    kitabRasul: [
+      { darjah: 2, q: 'Kitab Taurat',   a: 'Nabi Musa' },
+      { darjah: 2, q: 'Kitab Zabur',    a: 'Nabi Daud' },
+      { darjah: 2, q: 'Kitab Injil',    a: 'Nabi Isa' },
+      { darjah: 2, q: 'Kitab Al-Quran', a: 'Nabi Muhammad SAW' }
+    ],
+
+    // 25 rasul mengikut susunan
+    rasul25: [
+      'Nabi Adam', 'Nabi Idris', 'Nabi Nuh', 'Nabi Hud', 'Nabi Saleh', 'Nabi Ibrahim', 'Nabi Lut',
+      'Nabi Ismail', 'Nabi Ishak', 'Nabi Yaakub', 'Nabi Yusuf', 'Nabi Ayub', 'Nabi Syuaib', 'Nabi Musa',
+      'Nabi Harun', 'Nabi Zulkifli', 'Nabi Daud', 'Nabi Sulaiman', 'Nabi Ilyas', "Nabi Ilyasa'",
+      'Nabi Yunus', 'Nabi Zakaria', 'Nabi Yahya', 'Nabi Isa', 'Nabi Muhammad SAW'
+    ].map((n, i) => ({ darjah: 3, q: 'Rasul ke-' + (i + 1), a: n })),
+
+    // Sifat wajib rasul (a) dan lawannya (lawan)
+    sifatRasul: [
+      { darjah: 4, q: 'Siddiq',  a: 'Benar',                    lawan: 'Kizib (dusta)' },
+      { darjah: 4, q: 'Amanah',  a: 'Boleh dipercayai',         lawan: 'Khianat' },
+      { darjah: 4, q: 'Tabligh', a: 'Menyampaikan ajaran Allah', lawan: 'Kitman (menyembunyikan)' },
+      { darjah: 4, q: 'Fatanah', a: 'Bijaksana',                lawan: 'Baladah (bodoh)' }
+    ],
+
+    // Asma'ul Husna (Rumi + maksud)
+    asmaulHusna: [
+      { darjah: 5, q: 'Ar-Rahman',   a: 'Yang Maha Pemurah' },
+      { darjah: 5, q: 'Ar-Rahim',    a: 'Yang Maha Penyayang' },
+      { darjah: 5, q: 'Al-Malik',    a: 'Yang Maha Merajai' },
+      { darjah: 5, q: 'Al-Quddus',   a: 'Yang Maha Suci' },
+      { darjah: 5, q: 'As-Salam',    a: 'Yang Maha Sejahtera' },
+      { darjah: 5, q: "Al-'Aziz",    a: 'Yang Maha Perkasa' },
+      { darjah: 5, q: 'Al-Khaliq',   a: 'Yang Maha Pencipta' },
+      { darjah: 5, q: 'Al-Ghaffar',  a: 'Yang Maha Pengampun' },
+      { darjah: 5, q: 'Ar-Razzaq',   a: 'Yang Maha Pemberi Rezeki' },
+      { darjah: 5, q: "Al-'Alim",    a: 'Yang Maha Mengetahui' },
+      { darjah: 5, q: "As-Sami'",    a: 'Yang Maha Mendengar' },
+      { darjah: 5, q: 'Al-Basir',    a: 'Yang Maha Melihat' }
+    ],
+
+    // Perkara luar biasa dan kepada siapa ia berlaku
+    luarBiasa: [
+      { darjah: 6, q: 'Mukjizat', a: 'Nabi dan rasul' },
+      { darjah: 6, q: 'Irhas',    a: 'Bakal nabi sebelum dilantik' },
+      { darjah: 6, q: 'Karamah',  a: 'Wali Allah' },
+      { darjah: 6, q: "Ma'unah",  a: 'Orang mukmin biasa' },
+      { darjah: 6, q: 'Istidraj', a: 'Orang kafir atau fasik, sebagai tipu daya' },
+      { darjah: 6, q: 'Ihanah',   a: 'Orang kafir atau fasik, untuk menghinanya' }
+    ],
+
+    /* =========================== FEQAH =========================== */
+    solatRakaat: [
+      { darjah: 1, q: 'Solat Subuh',   a: '2 rakaat' },
+      { darjah: 1, q: 'Solat Zohor',   a: '4 rakaat' },
+      { darjah: 1, q: 'Solat Asar',    a: '4 rakaat' },
+      { darjah: 1, q: 'Solat Maghrib', a: '3 rakaat' },
+      { darjah: 1, q: 'Solat Isyak',   a: '4 rakaat' },
+      { darjah: 4, q: 'Solat Jumaat',  a: '2 rakaat' }
+    ],
+
+    // Bahagian air (mazhab Syafi'i)
+    jenisAir: [
+      { darjah: 1, q: 'Air yang suci dan boleh menyucikan', a: 'Air mutlak' },
+      { darjah: 1, q: 'Air yang dipanaskan oleh matahari dalam bekas logam (makruh digunakan)', a: 'Air musyammas' },
+      { darjah: 1, q: 'Air sedikit yang sudah digunakan untuk bersuci', a: "Air musta'mal" },
+      { darjah: 1, q: 'Air yang terkena najis', a: 'Air mutanajjis' }
+    ],
+
+    // Adakah ini membatalkan wudhu? (hanya kes yang jelas)
+    batalWudhu: [
+      { darjah: 1, q: 'Kentut',                                           a: 'Batal',       wrong: ['Tidak batal'] },
+      { darjah: 1, q: 'Buang air kecil',                                  a: 'Batal',       wrong: ['Tidak batal'] },
+      { darjah: 1, q: 'Tidur berbaring',                                  a: 'Batal',       wrong: ['Tidak batal'] },
+      { darjah: 1, q: 'Pengsan',                                          a: 'Batal',       wrong: ['Tidak batal'] },
+      { darjah: 1, q: 'Menyentuh kemaluan dengan tapak tangan tanpa lapik', a: 'Batal',     wrong: ['Tidak batal'] },
+      { darjah: 1, q: 'Bersentuh kulit lelaki dan perempuan ajnabi tanpa lapik', a: 'Batal', wrong: ['Tidak batal'] },
+      { darjah: 1, q: 'Minum air',                                        a: 'Tidak batal', wrong: ['Batal'] },
+      { darjah: 1, q: 'Ketawa',                                           a: 'Tidak batal', wrong: ['Batal'] },
+      { darjah: 1, q: 'Bersalam dengan ibu',                              a: 'Tidak batal', wrong: ['Batal'] },
+      { darjah: 1, q: 'Membaca buku',                                     a: 'Tidak batal', wrong: ['Batal'] }
+    ],
+
+    // Jenis najis
+    najis: [
+      { darjah: 2, q: 'Anjing dan babi',  a: 'Najis mughallazah (berat)' },
+      { darjah: 2, q: 'Darah, air kencing dan tahi', a: 'Najis mutawassitah (sederhana)' },
+      { darjah: 2, q: 'Air kencing bayi lelaki bawah 2 tahun yang hanya minum susu ibu', a: 'Najis mukhaffafah (ringan)' }
+    ],
+    cuciNajis: [
+      { darjah: 2, q: 'Najis mughallazah (berat)',      a: 'Basuh 7 kali, salah satunya dengan air bercampur tanah' },
+      { darjah: 2, q: 'Najis mutawassitah (sederhana)', a: 'Basuh hingga hilang warna, bau dan rasa' },
+      { darjah: 2, q: 'Najis mukhaffafah (ringan)',     a: 'Renjis air ke tempat yang terkena najis' }
+    ],
+
+    // Hadas kecil atau hadas besar?
+    hadas: [
+      { darjah: 2, q: 'Kentut',            a: 'Hadas kecil', wrong: ['Hadas besar'] },
+      { darjah: 2, q: 'Buang air besar',   a: 'Hadas kecil', wrong: ['Hadas besar'] },
+      { darjah: 2, q: 'Tidur nyenyak',     a: 'Hadas kecil', wrong: ['Hadas besar'] },
+      { darjah: 2, q: 'Haid',              a: 'Hadas besar', wrong: ['Hadas kecil'] },
+      { darjah: 2, q: 'Nifas',             a: 'Hadas besar', wrong: ['Hadas kecil'] },
+      { darjah: 2, q: 'Junub',             a: 'Hadas besar', wrong: ['Hadas kecil'] },
+      { darjah: 2, q: 'Cara menyucikan hadas kecil', a: 'Berwudhu', wrong: ['Mandi wajib'] },
+      { darjah: 2, q: 'Cara menyucikan hadas besar', a: 'Mandi wajib', wrong: ['Berwudhu'] }
+    ],
+
+    // 13 rukun solat (kad; turutan mengikut satu buku teks biasa)
+    rukunSolat: [
+      'Niat', 'Takbiratul ihram', 'Berdiri betul bagi yang mampu', 'Membaca surah al-Fatihah',
+      "Rukuk dengan tama'ninah", "Iktidal dengan tama'ninah", "Sujud dua kali dengan tama'ninah",
+      "Duduk antara dua sujud dengan tama'ninah", 'Duduk tahiyat akhir', 'Membaca tahiyat akhir',
+      'Berselawat ke atas Nabi dalam tahiyat akhir', 'Memberi salam yang pertama', 'Tertib'
+    ].map((r, i) => ({ darjah: 3, q: 'Rukun solat ke-' + (i + 1), a: r })),
+
+    // Syarat sah solat
+    syaratSolat: [
+      { darjah: 3, q: 'Suci daripada hadas kecil dan besar',             a: 'Syarat sah solat', wrong: ['Bukan syarat sah solat'] },
+      { darjah: 3, q: 'Suci badan, pakaian dan tempat daripada najis',   a: 'Syarat sah solat', wrong: ['Bukan syarat sah solat'] },
+      { darjah: 3, q: 'Menutup aurat',                                   a: 'Syarat sah solat', wrong: ['Bukan syarat sah solat'] },
+      { darjah: 3, q: 'Menghadap kiblat',                                a: 'Syarat sah solat', wrong: ['Bukan syarat sah solat'] },
+      { darjah: 3, q: 'Masuk waktu solat',                               a: 'Syarat sah solat', wrong: ['Bukan syarat sah solat'] },
+      { darjah: 3, q: 'Memakai baju baharu',                             a: 'Bukan syarat sah solat', wrong: ['Syarat sah solat'] },
+      { darjah: 3, q: 'Memakai minyak wangi',                            a: 'Bukan syarat sah solat', wrong: ['Syarat sah solat'] }
+    ],
+
+    // Solat jamak dan qasar
+    jamakQasar: [
+      { darjah: 4, q: 'Solat Zohor boleh dijamakkan dengan solat...', a: 'Asar', wrong: ['Subuh', 'Maghrib', 'Isyak'] },
+      { darjah: 4, q: 'Solat Maghrib boleh dijamakkan dengan solat...', a: 'Isyak', wrong: ['Subuh', 'Zohor', 'Asar'] },
+      { darjah: 4, q: 'Bolehkah solat Zohor diqasarkan?',   a: 'Boleh, menjadi 2 rakaat', wrong: ['Tidak boleh'] },
+      { darjah: 4, q: 'Bolehkah solat Asar diqasarkan?',    a: 'Boleh, menjadi 2 rakaat', wrong: ['Tidak boleh'] },
+      { darjah: 4, q: 'Bolehkah solat Isyak diqasarkan?',   a: 'Boleh, menjadi 2 rakaat', wrong: ['Tidak boleh'] },
+      { darjah: 4, q: 'Bolehkah solat Subuh diqasarkan?',   a: 'Tidak boleh', wrong: ['Boleh, menjadi 2 rakaat'] },
+      { darjah: 4, q: 'Bolehkah solat Maghrib diqasarkan?', a: 'Tidak boleh', wrong: ['Boleh, menjadi 2 rakaat'] }
+    ],
+
+    // Adakah ini membatalkan puasa?
+    batalPuasa: [
+      { darjah: 5, q: 'Makan dengan sengaja',      a: 'Batal',       wrong: ['Tidak batal'] },
+      { darjah: 5, q: 'Minum dengan sengaja',      a: 'Batal',       wrong: ['Tidak batal'] },
+      { darjah: 5, q: 'Muntah dengan sengaja',     a: 'Batal',       wrong: ['Tidak batal'] },
+      { darjah: 5, q: 'Keluar darah haid',         a: 'Batal',       wrong: ['Tidak batal'] },
+      { darjah: 5, q: 'Makan kerana terlupa',      a: 'Tidak batal', wrong: ['Batal'] },
+      { darjah: 5, q: 'Mandi',                     a: 'Tidak batal', wrong: ['Batal'] },
+      { darjah: 5, q: 'Tidur pada siang hari',     a: 'Tidak batal', wrong: ['Batal'] }
+    ],
+
+    // 8 asnaf zakat
+    asnaf: [
+      'Fakir', 'Miskin', 'Amil', 'Muallaf', 'Riqab', 'Gharimin', 'Fisabilillah', 'Ibnu Sabil'
+    ].map((n, i) => ({ darjah: 5, q: 'Asnaf ke-' + (i + 1), a: n })),
+
+    // Rukun haji (kad)
+    rukunHaji: [
+      'Ihram (berniat)', 'Wukuf di Arafah', 'Tawaf', "Sa'ie antara Safa dan Marwah", 'Bercukur atau bergunting', 'Tertib'
+    ].map((r, i) => ({ darjah: 6, q: 'Rukun haji ke-' + (i + 1), a: r })),
+
+    // Haji, korban dan akikah
+    hajiKorban: [
+      { darjah: 6, q: 'Wukuf di Arafah berlaku pada...',        a: '9 Zulhijjah',  wrong: ['10 Zulhijjah', '1 Syawal', '27 Rejab'] },
+      { darjah: 6, q: 'Hari Raya Aidiladha jatuh pada...',     a: '10 Zulhijjah', wrong: ['9 Zulhijjah', '1 Syawal', '12 Rabiulawal'] },
+      { darjah: 6, q: 'Hari Tasyrik ialah...',                 a: '11, 12 dan 13 Zulhijjah', wrong: ['1, 2 dan 3 Syawal', '8, 9 dan 10 Zulhijjah', '1, 2 dan 3 Muharam'] },
+      { darjah: 6, q: 'Binatang yang sah untuk korban ialah...', a: 'Unta, lembu, kerbau, kambing dan biri-biri', wrong: ['Ayam dan itik', 'Rusa dan kancil', 'Arnab dan ayam'] }
+    ],
+
+    /* =========================== AKHLAK =========================== */
+    // Bilakah kita mengucapkan...
+    zikirHarian: [
+      { darjah: 1, q: 'Bismillahirrahmanirrahim', a: 'Sebelum memulakan sesuatu' },
+      { darjah: 1, q: 'Alhamdulillah',            a: 'Bersyukur selepas mendapat nikmat' },
+      { darjah: 1, q: 'Assalamualaikum',          a: 'Bertemu orang Islam' },
+      { darjah: 1, q: 'Insya-Allah',              a: 'Berjanji untuk melakukan sesuatu' },
+      { darjah: 1, q: 'Subhanallah',              a: 'Kagum melihat ciptaan Allah' },
+      { darjah: 1, q: 'Astaghfirullah',           a: 'Memohon ampun selepas tersilap' },
+      { darjah: 2, q: "Inna lillahi wa inna ilaihi raji'un", a: 'Mendengar berita kematian atau musibah' },
+      { darjah: 2, q: 'Jazakallahu khairan',      a: 'Berterima kasih kepada orang' }
+    ],
+
+    // Adab baik atau tidak baik?
+    adab: [
+      { darjah: 1, q: 'Masuk tandas dengan kaki kiri',           a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 1, q: 'Keluar tandas dengan kaki kanan',         a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 1, q: 'Bercakap kasar dengan ibu bapa',          a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 1, q: 'Memotong kuku',                           a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 1, q: 'Mencium tangan guru',                     a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Makan dengan tangan kanan',               a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Membaca doa sebelum tidur',               a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Masuk masjid dengan kaki kanan',          a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 2, q: 'Meletakkan Al-Quran di atas lantai',      a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 2, q: 'Menconteng meja sekolah',                 a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 2, q: 'Bising semasa guru mengajar',             a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 3, q: 'Menziarahi kawan yang sakit',             a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 3, q: 'Menepati janji',                          a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 3, q: 'Memaafkan kawan yang meminta maaf',       a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 3, q: 'Berbohong kepada ibu',                    a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 4, q: 'Memberi salam apabila bertemu',           a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 4, q: 'Membuat bising sehingga mengganggu jiran', a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 4, q: 'Menolong kawan yang dalam kesusahan',     a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] },
+      { darjah: 5, q: 'Mengurangkan timbangan semasa berniaga',  a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 5, q: 'Bermain sehingga lupa waktu solat',       a: 'Tidak baik 😟', wrong: ['Adab baik 😊'] },
+      { darjah: 5, q: 'Mendengar pendapat orang lain semasa mesyuarat', a: 'Adab baik 😊', wrong: ['Tidak baik 😟'] }
+    ],
+
+    // Sifat mahmudah (terpuji) dan mazmumah (keji)
+    sifatHati: [
+      { darjah: 6, q: 'Ikhlas',     a: 'Melakukan sesuatu kerana Allah semata-mata' },
+      { darjah: 6, q: 'Tawakal',    a: 'Berserah kepada Allah selepas berusaha' },
+      { darjah: 6, q: "Tawaduk",    a: 'Merendah diri' },
+      { darjah: 6, q: 'Syukur',     a: 'Berterima kasih atas nikmat Allah' },
+      { darjah: 6, q: 'Husnuzan',   a: 'Bersangka baik' },
+      { darjah: 6, q: 'Istiqamah',  a: 'Tetap dan berterusan dalam kebaikan' },
+      { darjah: 6, q: 'Riak',       a: 'Menunjuk-nunjuk amalan' },
+      { darjah: 6, q: 'Takabur',    a: 'Sombong' },
+      { darjah: 6, q: 'Hasad',      a: 'Dengki' },
+      { darjah: 6, q: 'Bakhil',     a: 'Kedekut' },
+      { darjah: 6, q: 'Ghadab',     a: 'Marah' }
+    ],
+    mahmudahMazmumah: [
+      { darjah: 6, q: 'Ikhlas',   a: 'Mahmudah (terpuji)', wrong: ['Mazmumah (keji)'] },
+      { darjah: 6, q: 'Tawakal',  a: 'Mahmudah (terpuji)', wrong: ['Mazmumah (keji)'] },
+      { darjah: 6, q: 'Tawaduk',  a: 'Mahmudah (terpuji)', wrong: ['Mazmumah (keji)'] },
+      { darjah: 6, q: 'Syukur',   a: 'Mahmudah (terpuji)', wrong: ['Mazmumah (keji)'] },
+      { darjah: 6, q: 'Riak',     a: 'Mazmumah (keji)', wrong: ['Mahmudah (terpuji)'] },
+      { darjah: 6, q: 'Takabur',  a: 'Mazmumah (keji)', wrong: ['Mahmudah (terpuji)'] },
+      { darjah: 6, q: 'Hasad',    a: 'Mazmumah (keji)', wrong: ['Mahmudah (terpuji)'] },
+      { darjah: 6, q: 'Bakhil',   a: 'Mazmumah (keji)', wrong: ['Mahmudah (terpuji)'] }
+    ],
+
+    /* ======================= HAFAZAN & TAJWID ======================= */
+    // Hukum nun mati / tanwin bertemu huruf (q = huruf Arab)
+    nunMati: [
+      { darjah: 4, q: 'ء', a: 'Izhar halqi' }, { darjah: 4, q: 'ه', a: 'Izhar halqi' },
+      { darjah: 4, q: 'ع', a: 'Izhar halqi' }, { darjah: 4, q: 'ح', a: 'Izhar halqi' },
+      { darjah: 4, q: 'غ', a: 'Izhar halqi' }, { darjah: 4, q: 'خ', a: 'Izhar halqi' },
+      { darjah: 4, q: 'ي', a: "Idgham ma'al ghunnah" }, { darjah: 4, q: 'ن', a: "Idgham ma'al ghunnah" },
+      { darjah: 4, q: 'م', a: "Idgham ma'al ghunnah" }, { darjah: 4, q: 'و', a: "Idgham ma'al ghunnah" },
+      { darjah: 4, q: 'ل', a: 'Idgham bila ghunnah' }, { darjah: 4, q: 'ر', a: 'Idgham bila ghunnah' },
+      { darjah: 4, q: 'ب', a: 'Iqlab' },
+      { darjah: 4, q: 'ت', a: "Ikhfa' haqiqi" }, { darjah: 4, q: 'س', a: "Ikhfa' haqiqi" },
+      { darjah: 4, q: 'ك', a: "Ikhfa' haqiqi" }, { darjah: 4, q: 'ف', a: "Ikhfa' haqiqi" },
+      { darjah: 4, q: 'ق', a: "Ikhfa' haqiqi" }, { darjah: 4, q: 'ص', a: "Ikhfa' haqiqi" }
+    ],
+    // Hukum mim mati bertemu huruf
+    mimMati: [
+      { darjah: 4, q: 'ب', a: "Ikhfa' syafawi" },
+      { darjah: 4, q: 'م', a: 'Idgham mithlain' },
+      { darjah: 4, q: 'ت', a: 'Izhar syafawi' }, { darjah: 4, q: 'ل', a: 'Izhar syafawi' },
+      { darjah: 4, q: 'ن', a: 'Izhar syafawi' }, { darjah: 4, q: 'ع', a: 'Izhar syafawi' }
+    ],
+    // Huruf qalqalah: ق ط ب ج د
+    qalqalah: [
+      { darjah: 4, q: 'ق', a: 'Huruf qalqalah', wrong: ['Bukan huruf qalqalah'] },
+      { darjah: 4, q: 'ط', a: 'Huruf qalqalah', wrong: ['Bukan huruf qalqalah'] },
+      { darjah: 4, q: 'ب', a: 'Huruf qalqalah', wrong: ['Bukan huruf qalqalah'] },
+      { darjah: 4, q: 'ج', a: 'Huruf qalqalah', wrong: ['Bukan huruf qalqalah'] },
+      { darjah: 4, q: 'د', a: 'Huruf qalqalah', wrong: ['Bukan huruf qalqalah'] },
+      { darjah: 4, q: 'س', a: 'Bukan huruf qalqalah', wrong: ['Huruf qalqalah'] },
+      { darjah: 4, q: 'م', a: 'Bukan huruf qalqalah', wrong: ['Huruf qalqalah'] },
+      { darjah: 4, q: 'ر', a: 'Bukan huruf qalqalah', wrong: ['Huruf qalqalah'] }
+    ],
+
+    /* =========================== SIRAH =========================== */
+    sirahNabi: [
+      { darjah: 3, q: 'Nabi Muhammad SAW dilahirkan di bandar...', a: 'Makkah', wrong: ['Madinah', 'Taif', 'Syam'] },
+      { darjah: 3, q: 'Tahun kelahiran Nabi dikenali sebagai...', a: 'Tahun Gajah', wrong: ['Tahun Kuda', 'Tahun Unta', 'Tahun Dukacita'] },
+      { darjah: 3, q: 'Nabi dilahirkan pada 12 haribulan...', a: 'Rabiulawal', wrong: ['Ramadan', 'Muharam', 'Syawal'] },
+      { darjah: 3, q: 'Siapakah nama bapa Nabi?', a: 'Abdullah', wrong: ['Abu Talib', 'Abdul Muttalib', 'Hamzah'] },
+      { darjah: 3, q: 'Siapakah nama ibu Nabi?', a: 'Aminah', wrong: ['Halimatus Saadiah', 'Khadijah', 'Fatimah'] },
+      { darjah: 3, q: 'Siapakah ibu susuan Nabi?', a: 'Halimatus Saadiah', wrong: ['Aminah', 'Khadijah', 'Aisyah'] },
+      { darjah: 3, q: 'Selepas ibunya wafat, Nabi dijaga oleh datuknya...', a: 'Abdul Muttalib', wrong: ['Abu Talib', 'Abdullah', 'Abu Bakar'] },
+      { darjah: 3, q: 'Selepas datuknya wafat, Nabi dijaga oleh bapa saudaranya...', a: 'Abu Talib', wrong: ['Abdul Muttalib', 'Hamzah', 'Abbas'] },
+      { darjah: 3, q: 'Siapakah isteri pertama Nabi?', a: 'Siti Khadijah', wrong: ['Siti Aisyah', 'Siti Fatimah', 'Siti Aminah'] },
+      { darjah: 3, q: 'Nabi Muhammad SAW berasal daripada kaum...', a: 'Quraisy', wrong: ['Aus', 'Khazraj', 'Bani Israil'] }
+    ],
+    sirahDakwah: [
+      { darjah: 4, q: 'Wahyu pertama diturunkan di...', a: "Gua Hira'", wrong: ['Gua Thur', 'Bukit Uhud', 'Masjidil Haram'] },
+      { darjah: 4, q: 'Malaikat yang menyampaikan wahyu kepada Nabi ialah...', a: 'Malaikat Jibril', wrong: ['Malaikat Mikail', 'Malaikat Israfil', 'Malaikat Izrail'] },
+      { darjah: 4, q: 'Wahyu pertama ialah surah...', a: "Al-'Alaq, ayat 1 hingga 5", wrong: ['Al-Fatihah', 'Al-Ikhlas', 'An-Nas'] },
+      { darjah: 4, q: 'Semasa Israk Mikraj, Nabi menaiki...', a: 'Buraq', wrong: ['Unta', 'Kuda', 'Kapal'] },
+      { darjah: 4, q: 'Israk ialah perjalanan dari Masjidil Haram ke...', a: 'Masjidil Aqsa', wrong: ['Masjid Nabawi', "Masjid Quba'", 'Taif'] },
+      { darjah: 4, q: 'Perintah yang diterima semasa Mikraj ialah...', a: 'Solat fardhu lima waktu', wrong: ['Puasa Ramadan', 'Zakat', 'Haji'] },
+      { darjah: 4, q: 'Semasa berhijrah, Nabi dan Abu Bakar bersembunyi di...', a: 'Gua Thur', wrong: ["Gua Hira'", 'Bukit Uhud', 'Taif'] },
+      { darjah: 4, q: 'Nama lama kota Madinah ialah...', a: 'Yathrib', wrong: ['Habsyah', 'Taif', 'Syam'] },
+      { darjah: 4, q: 'Perang pertama dalam Islam ialah...', a: 'Perang Badar', wrong: ['Perang Uhud', 'Perang Khandaq', 'Perang Hunain'] },
+      { darjah: 4, q: 'Perang yang tentera Islam menggali parit ialah...', a: 'Perang Khandaq', wrong: ['Perang Badar', 'Perang Uhud', 'Perang Hunain'] },
+      { darjah: 4, q: 'Cadangan menggali parit datang daripada...', a: 'Salman al-Farisi', wrong: ['Abu Bakar', 'Umar al-Khattab', 'Bilal bin Rabah'] }
+    ],
+    sirahMadinah: [
+      { darjah: 5, q: 'Masjid pertama yang dibina oleh Nabi ialah...', a: "Masjid Quba'", wrong: ['Masjid Nabawi', 'Masjidil Aqsa', 'Masjidil Haram'] },
+      { darjah: 5, q: 'Orang Makkah yang berhijrah ke Madinah dipanggil...', a: 'Muhajirin', wrong: ['Ansar', 'Quraisy', 'Badwi'] },
+      { darjah: 5, q: 'Penduduk Madinah yang menolong orang Islam dari Makkah dipanggil...', a: 'Ansar', wrong: ['Muhajirin', 'Quraisy', 'Badwi'] },
+      { darjah: 5, q: 'Nabi Muhammad SAW wafat pada usia...', a: '63 tahun', wrong: ['40 tahun', '53 tahun', '70 tahun'] },
+      { darjah: 5, q: 'Nabi dilantik menjadi rasul pada usia...', a: '40 tahun', wrong: ['25 tahun', '30 tahun', '63 tahun'] }
+    ],
+    khalifah: [
+      { darjah: 6, q: 'Abu Bakar',        a: 'As-Siddiq' },
+      { darjah: 6, q: 'Umar al-Khattab',  a: 'Al-Faruq' },
+      { darjah: 6, q: 'Uthman bin Affan', a: 'Zun Nurain' }
+    ],
+    khalifahJasa: [
+      { darjah: 6, q: 'Khalifah yang memulakan pengumpulan Al-Quran dalam satu mushaf', a: 'Abu Bakar as-Siddiq', wrong: ['Umar al-Khattab', 'Uthman bin Affan', 'Ali bin Abi Talib'] },
+      { darjah: 6, q: 'Khalifah yang memulakan kalendar Hijrah', a: 'Umar al-Khattab', wrong: ['Abu Bakar as-Siddiq', 'Uthman bin Affan', 'Ali bin Abi Talib'] },
+      { darjah: 6, q: 'Khalifah yang menyeragamkan mushaf Al-Quran (Rasm Uthmani)', a: 'Uthman bin Affan', wrong: ['Abu Bakar as-Siddiq', 'Umar al-Khattab', 'Ali bin Abi Talib'] },
+      { darjah: 6, q: 'Khalifah ar-Rasyidin yang keempat', a: 'Ali bin Abi Talib', wrong: ['Abu Bakar as-Siddiq', 'Umar al-Khattab', 'Uthman bin Affan'] }
+    ],
+
+    /* ========================= BAHASA ARAB ========================= */
+    nomborArab: [
+      { darjah: 1, q: 'وَاحِد',    a: '1 (satu)' },
+      { darjah: 1, q: 'اِثْنَان',   a: '2 (dua)' },
+      { darjah: 1, q: 'ثَلَاثَة',   a: '3 (tiga)' },
+      { darjah: 1, q: 'أَرْبَعَة',  a: '4 (empat)' },
+      { darjah: 1, q: 'خَمْسَة',   a: '5 (lima)' },
+      { darjah: 1, q: 'سِتَّة',    a: '6 (enam)' },
+      { darjah: 1, q: 'سَبْعَة',   a: '7 (tujuh)' },
+      { darjah: 1, q: 'ثَمَانِيَة', a: '8 (lapan)' },
+      { darjah: 1, q: 'تِسْعَة',   a: '9 (sembilan)' },
+      { darjah: 1, q: 'عَشَرَة',   a: '10 (sepuluh)' }
+    ],
+    keluargaArab: [
+      { darjah: 1, q: 'أَب',    a: 'bapa' },
+      { darjah: 1, q: 'أُمّ',    a: 'ibu' },
+      { darjah: 1, q: 'أَخ',    a: 'abang / adik lelaki' },
+      { darjah: 1, q: 'أُخْت',   a: 'kakak / adik perempuan' },
+      { darjah: 1, q: 'جَدّ',    a: 'datuk' },
+      { darjah: 1, q: 'جَدَّة',   a: 'nenek' }
+    ],
+    badanArab: [
+      { darjah: 1, q: 'رَأْس', a: 'kepala' },
+      { darjah: 1, q: 'عَيْن', a: 'mata' },
+      { darjah: 1, q: 'أُذُن', a: 'telinga' },
+      { darjah: 1, q: 'أَنْف', a: 'hidung' },
+      { darjah: 1, q: 'فَم',   a: 'mulut' },
+      { darjah: 1, q: 'يَد',   a: 'tangan' },
+      { darjah: 1, q: 'رِجْل', a: 'kaki' },
+      { darjah: 1, q: 'وَجْه', a: 'muka' }
+    ],
+    haiwanArab: [
+      { darjah: 1, q: 'قِطّ',     emoji: '🐱', a: 'kucing' },
+      { darjah: 1, q: 'أَسَد',    emoji: '🦁', a: 'singa' },
+      { darjah: 1, q: 'فِيل',     emoji: '🐘', a: 'gajah' },
+      { darjah: 1, q: 'جَمَل',    emoji: '🐫', a: 'unta' },
+      { darjah: 1, q: 'بَقَرَة',  emoji: '🐄', a: 'lembu' },
+      { darjah: 1, q: 'دَجَاجَة', emoji: '🐔', a: 'ayam' },
+      { darjah: 1, q: 'سَمَكَة',  emoji: '🐟', a: 'ikan' },
+      { darjah: 1, q: 'حِصَان',   emoji: '🐴', a: 'kuda' },
+      { darjah: 1, q: 'أَرْنَب',  emoji: '🐰', a: 'arnab' }
+    ],
+    belajarArab: [
+      { darjah: 1, q: 'قَلَم',    emoji: '🖊️', a: 'pen' },
+      { darjah: 1, q: 'كِتَاب',   emoji: '📕', a: 'buku' },
+      { darjah: 1, q: 'مِسْطَرَة', emoji: '📏', a: 'pembaris' },
+      { darjah: 1, q: 'حَقِيبَة', emoji: '🎒', a: 'beg' },
+      { darjah: 1, q: 'مِقَصّ',   emoji: '✂️', a: 'gunting' }
+    ],
+    hariArab: [
+      { darjah: 1, q: 'الْأَحَد',    a: 'Ahad' },
+      { darjah: 1, q: 'الْاِثْنَيْن', a: 'Isnin' },
+      { darjah: 1, q: 'الثُّلَاثَاء', a: 'Selasa' },
+      { darjah: 1, q: 'الْأَرْبِعَاء', a: 'Rabu' },
+      { darjah: 1, q: 'الْخَمِيس',   a: 'Khamis' },
+      { darjah: 1, q: 'الْجُمُعَة',   a: 'Jumaat' },
+      { darjah: 1, q: 'السَّبْت',    a: 'Sabtu' }
+    ],
+    warnaArab: [
+      { darjah: 2, q: 'merah',  color: '#E03131', a: 'أَحْمَر' },
+      { darjah: 2, q: 'biru',   color: '#1C7ED6', a: 'أَزْرَق' },
+      { darjah: 2, q: 'hijau',  color: '#2F9E44', a: 'أَخْضَر' },
+      { darjah: 2, q: 'kuning', color: '#FCC419', a: 'أَصْفَر' },
+      { darjah: 2, q: 'putih',  color: '#FFFFFF', a: 'أَبْيَض' },
+      { darjah: 2, q: 'hitam',  color: '#212529', a: 'أَسْوَد' }
+    ],
+    buahArab: [
+      { darjah: 2, q: 'تُفَّاح',   emoji: '🍎', a: 'epal' },
+      { darjah: 2, q: 'مَوْز',     emoji: '🍌', a: 'pisang' },
+      { darjah: 2, q: 'بُرْتُقَال', emoji: '🍊', a: 'oren' },
+      { darjah: 2, q: 'عِنَب',     emoji: '🍇', a: 'anggur' },
+      { darjah: 2, q: 'تَمْر',     emoji: '🌴', a: 'kurma' },
+      { darjah: 2, q: 'بِطِّيخ',   emoji: '🍉', a: 'tembikai' }
+    ],
+    rumahArab: [
+      { darjah: 3, q: 'بَاب',     emoji: '🚪', a: 'pintu' },
+      { darjah: 3, q: 'نَافِذَة', emoji: '🪟', a: 'tingkap' },
+      { darjah: 3, q: 'كُرْسِيّ', emoji: '🪑', a: 'kerusi' },
+      { darjah: 3, q: 'سَرِير',   emoji: '🛏️', a: 'katil' },
+      { darjah: 3, q: 'مِصْبَاح', emoji: '💡', a: 'lampu' }
+    ],
+    kenderaanArab: [
+      { darjah: 4, q: 'سَيَّارَة', emoji: '🚗', a: 'kereta' },
+      { darjah: 4, q: 'حَافِلَة',  emoji: '🚌', a: 'bas' },
+      { darjah: 4, q: 'طَائِرَة',  emoji: '✈️', a: 'kapal terbang' },
+      { darjah: 4, q: 'سَفِينَة',  emoji: '🚢', a: 'kapal' },
+      { darjah: 4, q: 'دَرَّاجَة', emoji: '🚲', a: 'basikal' },
+      { darjah: 4, q: 'قِطَار',    emoji: '🚆', a: 'kereta api' }
+    ],
+    soalanArab: [
+      { darjah: 4, q: 'مَا',      a: 'apa' },
+      { darjah: 4, q: 'مَنْ',     a: 'siapa' },
+      { darjah: 4, q: 'أَيْنَ',   a: 'di mana' },
+      { darjah: 4, q: 'مَتَى',    a: 'bila' },
+      { darjah: 4, q: 'كَيْفَ',   a: 'bagaimana' },
+      { darjah: 4, q: 'كَمْ',     a: 'berapa' },
+      { darjah: 4, q: 'هٰذَا',    a: 'ini (lelaki)' },
+      { darjah: 4, q: 'هٰذِهِ',   a: 'ini (perempuan)' }
+    ],
+    dhamirArab: [
+      { darjah: 5, q: 'أَنَا',   a: 'saya' },
+      { darjah: 5, q: 'نَحْنُ',  a: 'kami / kita' },
+      { darjah: 5, q: 'أَنْتَ',  a: 'awak (lelaki)' },
+      { darjah: 5, q: 'أَنْتِ',  a: 'awak (perempuan)' },
+      { darjah: 5, q: 'هُوَ',    a: 'dia (lelaki)' },
+      { darjah: 5, q: 'هِيَ',    a: 'dia (perempuan)' }
+    ],
+    lawanArab: [
+      { darjah: 6, q: 'كَبِير', a: 'صَغِير', makna: 'besar / kecil' },
+      { darjah: 6, q: 'طَوِيل', a: 'قَصِير', makna: 'panjang / pendek' },
+      { darjah: 6, q: 'جَدِيد', a: 'قَدِيم', makna: 'baharu / lama' },
+      { darjah: 6, q: 'حَارّ',  a: 'بَارِد', makna: 'panas / sejuk' },
+      { darjah: 6, q: 'كَثِير', a: 'قَلِيل', makna: 'banyak / sedikit' }
+    ]
+  },
+
+  activities: [
+    /* ---- Jawi ---- */
+    { id: 'jawi-kad',   subject: 'jawi', darjah: 1, type: 'flash', title: 'Kad Huruf Jawi', icon: '🃏',
+      list: 'jawiHuruf', qLang: 'ar', aLang: 'ms', speak: 'a', speakLang: 'ms' },
+    { id: 'jawi-kuiz',  subject: 'jawi', darjah: 1, type: 'quiz', title: 'Kuiz Nama Huruf', icon: '🎯',
+      list: 'jawiHuruf', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah nama huruf ini?' },
+    { id: 'jawi-lukis', subject: 'jawi', darjah: 1, type: 'trace', title: 'Lukis Huruf Jawi', icon: '✏️',
+      list: 'jawiHuruf', qLang: 'ar', aLang: 'ms' },
+    { id: 'jawi-padan', subject: 'jawi', darjah: 2, type: 'quiz', title: 'Padankan Perkataan Jawi', icon: '🖼️',
+      list: 'jawiPerkataan', prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Jawi yang betul.',
+      speak: 'q', speakLang: 'ms' },
+    { id: 'jawi-baca',  subject: 'jawi', darjah: 2, type: 'quiz', title: 'Baca Perkataan Jawi', icon: '👀',
+      list: 'jawiPerkataan', reverse: true, prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah bunyi perkataan Jawi ini?' },
+    { id: 'jawi-kadkata', subject: 'jawi', darjah: 2, type: 'flash', title: 'Kad Perkataan Jawi', icon: '📇',
+      list: 'jawiPerkataan', reverse: true, qLang: 'ar', aLang: 'ms', speak: 'a', speakLang: 'ms' },
+
+    /* ---- Tauhid ---- */
+    { id: 'rukun-iman', subject: 'akidah', darjah: 1, type: 'order', title: 'Susun Rukun Iman', icon: '🌟',
+      note: 'Ada 6 rukun iman. Tekan mengikut susunan yang betul.',
+      items: ['Beriman kepada Allah', 'Beriman kepada malaikat', 'Beriman kepada kitab-kitab',
+              'Beriman kepada rasul-rasul', 'Beriman kepada hari akhirat', "Beriman kepada qada' dan qadar"] },
+    { id: 'rukun-islam', subject: 'akidah', darjah: 1, type: 'order', title: 'Susun Rukun Islam', icon: '🕋',
+      note: 'Ada 5 rukun Islam. Tekan mengikut susunan yang betul.',
+      items: ['Mengucap dua kalimah syahadah', 'Solat lima waktu', 'Puasa di bulan Ramadan',
+              'Menunaikan zakat', 'Menunaikan haji bagi yang mampu'] },
+    { id: 'sifat20-maksud', subject: 'akidah', darjah: 2, type: 'quiz', title: 'Sifat Wajib Allah: Maksud', icon: '✨',
+      list: 'sifat20', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah maksud sifat ini?' },
+    { id: 'sifat20-lawan', subject: 'akidah', darjah: 2, type: 'quiz', title: 'Sifat Mustahil (Lawan)', icon: '🔄',
+      list: 'sifat20', answer: 'lawan', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah sifat mustahil (lawan) bagi sifat ini?' },
+    { id: 'sifat20-susun', subject: 'akidah', darjah: 4, type: 'order', title: 'Susun 13 Sifat Wajib', icon: '🔢',
+      note: 'Susun 13 sifat wajib Allah yang pertama.',
+      items: ['Wujud', 'Qidam', "Baqa'", 'Mukhalafatuhu lil-hawadith', 'Qiyamuhu binafsihi', 'Wahdaniyyah',
+              'Qudrah', 'Iradah', "'Ilmu", 'Hayat', "Sama'", 'Basar', 'Kalam'] },
+    { id: 'malaikat', subject: 'akidah', darjah: 2, type: 'quiz', title: 'Malaikat dan Tugasnya', icon: '👼',
+      list: 'malaikat', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah tugas malaikat ini?' },
+    { id: 'kitab-rasul', subject: 'akidah', darjah: 2, type: 'quiz', title: 'Kitab dan Rasul', icon: '📚',
+      list: 'kitabRasul', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Kitab ini diturunkan kepada siapa?',
+      speak: 'q', speakLang: 'ms' },
+    { id: 'rasul25-kad', subject: 'akidah', darjah: 3, type: 'flash', title: 'Kad 25 Rasul', icon: '🃏',
+      list: 'rasul25', qLang: 'ms', aLang: 'ms' },
+    { id: 'rasul25-kuiz', subject: 'akidah', darjah: 3, type: 'quiz', title: 'Kuiz 25 Rasul', icon: '🎯',
+      list: 'rasul25', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Siapakah rasul ini?' },
+    { id: 'sifat-rasul', subject: 'akidah', darjah: 4, type: 'quiz', title: 'Sifat Wajib Rasul', icon: '🌙',
+      list: 'sifatRasul', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah maksud sifat ini?' },
+    { id: 'sifat-rasul-lawan', subject: 'akidah', darjah: 4, type: 'quiz', title: 'Sifat Mustahil Rasul', icon: '🔄',
+      list: 'sifatRasul', answer: 'lawan', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah lawan sifat ini?' },
+    { id: 'asmaul-husna', subject: 'akidah', darjah: 5, type: 'quiz', title: "Asma'ul Husna", icon: '💫',
+      list: 'asmaulHusna', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah maksud nama Allah ini?' },
+    { id: 'luar-biasa', subject: 'akidah', darjah: 6, type: 'quiz', title: 'Perkara Luar Biasa', icon: '⚡',
+      list: 'luarBiasa', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Perkara luar biasa ini berlaku kepada siapa?' },
+
+    /* ---- Feqah ---- */
+    { id: 'jenis-air', subject: 'ibadah', darjah: 1, type: 'quiz', title: 'Bahagian Air', icon: '🚰',
+      list: 'jenisAir', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah nama air ini?' },
+    { id: 'wudhu', subject: 'ibadah', darjah: 1, type: 'order', title: 'Susun Fardhu Wudhu', icon: '💧',
+      note: "Ada 6 fardhu wudhu (mazhab Syafi'i). Tekan mengikut susunan yang betul.",
+      items: ['Niat', 'Membasuh muka', 'Membasuh kedua tangan hingga siku', 'Menyapu sebahagian kepala',
+              'Membasuh kedua kaki hingga buku lali', 'Tertib'] },
+    { id: 'batal-wudhu', subject: 'ibadah', darjah: 1, type: 'quiz', title: 'Batal Wudhu atau Tidak?', icon: '🤔',
+      list: 'batalWudhu', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Adakah perkara ini membatalkan wudhu?' },
+    { id: 'rakaat', subject: 'ibadah', darjah: 1, type: 'quiz', title: 'Berapa Rakaat?', icon: '🕌',
+      list: 'solatRakaat', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Berapakah bilangan rakaat solat ini?',
+      extra: ['1 rakaat', '5 rakaat'], speak: 'q', speakLang: 'ms' },
+    { id: 'waktu-solat', subject: 'ibadah', darjah: 1, type: 'order', title: 'Susun Waktu Solat', icon: '🌅',
+      note: 'Susun solat fardhu mengikut waktu, bermula dari awal pagi.',
+      items: ['Subuh', 'Zohor', 'Asar', 'Maghrib', 'Isyak'] },
+    { id: 'najis', subject: 'ibadah', darjah: 2, type: 'quiz', title: 'Jenis Najis', icon: '🧼',
+      list: 'najis', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Ini termasuk najis jenis apa?' },
+    { id: 'cuci-najis', subject: 'ibadah', darjah: 2, type: 'quiz', title: 'Cara Mencuci Najis', icon: '🫧',
+      list: 'cuciNajis', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Bagaimanakah cara menyucikan najis ini?' },
+    { id: 'hadas', subject: 'ibadah', darjah: 2, type: 'quiz', title: 'Hadas Kecil atau Besar?', icon: '🚿',
+      list: 'hadas', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'rukun-solat', subject: 'ibadah', darjah: 3, type: 'flash', title: 'Kad 13 Rukun Solat', icon: '🃏',
+      note: 'Turutan mengikut satu buku teks biasa. Ikut turutan yang diajar oleh ustazah.',
+      list: 'rukunSolat', qLang: 'ms', aLang: 'ms' },
+    { id: 'syarat-solat', subject: 'ibadah', darjah: 3, type: 'quiz', title: 'Syarat Sah Solat', icon: '✅',
+      list: 'syaratSolat', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Adakah ini syarat sah solat?' },
+    { id: 'jamak-qasar', subject: 'ibadah', darjah: 4, type: 'quiz', title: 'Solat Jamak dan Qasar', icon: '🧳',
+      list: 'jamakQasar', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'batal-puasa', subject: 'ibadah', darjah: 5, type: 'quiz', title: 'Batal Puasa atau Tidak?', icon: '🌙',
+      list: 'batalPuasa', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Adakah perkara ini membatalkan puasa?' },
+    { id: 'asnaf', subject: 'ibadah', darjah: 5, type: 'flash', title: 'Kad 8 Asnaf Zakat', icon: '💰',
+      list: 'asnaf', qLang: 'ms', aLang: 'ms' },
+    { id: 'rukun-haji', subject: 'ibadah', darjah: 6, type: 'flash', title: 'Kad Rukun Haji', icon: '🕋',
+      note: 'Semak dengan ustazah jika turutan di sekolah berbeza.',
+      list: 'rukunHaji', qLang: 'ms', aLang: 'ms' },
+    { id: 'haji-korban', subject: 'ibadah', darjah: 6, type: 'quiz', title: 'Haji dan Korban', icon: '🐑',
+      list: 'hajiKorban', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+
+    /* ---- Akhlak ---- */
+    { id: 'zikir', subject: 'akhlak', darjah: 1, type: 'quiz', title: 'Bilakah Kita Menyebut...', icon: '🗣️',
+      list: 'zikirHarian', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Bilakah kita menyebut ini?' },
+    { id: 'adab', subject: 'akhlak', darjah: 1, type: 'quiz', title: 'Adab Baik atau Tidak?', icon: '😊',
+      list: 'adab', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Adakah ini adab yang baik?' },
+    { id: 'sifat-hati', subject: 'akhlak', darjah: 6, type: 'quiz', title: 'Maksud Sifat Mahmudah & Mazmumah', icon: '💭',
+      list: 'sifatHati', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah maksud sifat ini?' },
+    { id: 'mahmudah', subject: 'akhlak', darjah: 6, type: 'quiz', title: 'Terpuji atau Keji?', icon: '⚖️',
+      list: 'mahmudahMazmumah', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Sifat ini terpuji atau keji?' },
+
+    /* ---- Hafazan & Tajwid (tiada teks ayat Al-Quran; nama surah sahaja) ---- */
+    { id: 'hafazan-1', subject: 'quran', darjah: 1, type: 'order', title: 'Surah Hafazan Darjah 1', icon: '1️⃣',
+      note: 'Susun dari surah 114 hingga 106.',
+      items: ['An-Nas', 'Al-Falaq', 'Al-Ikhlas', 'Al-Masad', 'An-Nasr', 'Al-Kafirun', 'Al-Kauthar', "Al-Ma'un", 'Quraisy'] },
+    { id: 'hafazan-2', subject: 'quran', darjah: 2, type: 'order', title: 'Surah Hafazan Darjah 2', icon: '2️⃣',
+      note: 'Susun dari surah 105 hingga 98.',
+      items: ['Al-Fil', 'Al-Humazah', "Al-'Asr", 'At-Takathur', "Al-Qari'ah", "Al-'Adiyat", 'Az-Zalzalah', 'Al-Bayyinah'] },
+    { id: 'hafazan-3', subject: 'quran', darjah: 3, type: 'order', title: 'Surah Hafazan Darjah 3', icon: '3️⃣',
+      note: 'Susun dari surah 97 hingga 90.',
+      items: ['Al-Qadr', "Al-'Alaq", 'At-Tin', 'Asy-Syarh', 'Ad-Duha', 'Al-Lail', 'Asy-Syams', 'Al-Balad'] },
+    { id: 'hafazan-4', subject: 'quran', darjah: 4, type: 'order', title: 'Surah Hafazan Darjah 4', icon: '4️⃣',
+      note: 'Susun dari surah 89 hingga 85.',
+      items: ['Al-Fajr', 'Al-Ghasyiyah', "Al-A'la", 'At-Tariq', 'Al-Buruj'] },
+    { id: 'hafazan-5', subject: 'quran', darjah: 5, type: 'order', title: 'Surah Hafazan Darjah 5', icon: '5️⃣',
+      note: 'Susun dari surah 84 hingga 81.',
+      items: ['Al-Insyiqaq', 'Al-Mutaffifin', 'Al-Infitar', 'At-Takwir'] },
+    { id: 'hafazan-6', subject: 'quran', darjah: 6, type: 'order', title: 'Surah Hafazan Darjah 6', icon: '6️⃣',
+      note: 'Susun dari surah 80 hingga 78.',
+      items: ["'Abasa", "An-Nazi'at", "An-Naba'"] },
+    { id: 'nun-mati', subject: 'quran', darjah: 4, type: 'quiz', title: 'Hukum Nun Mati & Tanwin', icon: '📘',
+      list: 'nunMati', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Nun mati atau tanwin bertemu huruf ini. Apakah hukumnya?' },
+    { id: 'mim-mati', subject: 'quran', darjah: 4, type: 'quiz', title: 'Hukum Mim Mati', icon: '📗',
+      list: 'mimMati', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Mim mati bertemu huruf ini. Apakah hukumnya?' },
+    { id: 'qalqalah', subject: 'quran', darjah: 4, type: 'quiz', title: 'Huruf Qalqalah', icon: '📙',
+      list: 'qalqalah', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Adakah ini huruf qalqalah?' },
+
+    /* ---- Sirah ---- */
+    { id: 'sirah-nabi', subject: 'sirah', darjah: 3, type: 'quiz', title: 'Kisah Nabi Muhammad SAW', icon: '🌙',
+      list: 'sirahNabi', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.',
+      speak: 'q', speakLang: 'ms' },
+    { id: 'sirah-dakwah', subject: 'sirah', darjah: 4, type: 'quiz', title: 'Wahyu, Israk Mikraj & Hijrah', icon: '⛰️',
+      list: 'sirahDakwah', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'sirah-madinah', subject: 'sirah', darjah: 5, type: 'quiz', title: 'Nabi di Madinah', icon: '🕌',
+      list: 'sirahMadinah', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Pilih jawapan yang betul.' },
+    { id: 'khulafa', subject: 'sirah', darjah: 6, type: 'order', title: "Susun Khulafa' ar-Rasyidin", icon: '👑',
+      note: 'Susun mengikut turutan khalifah.',
+      items: ['Abu Bakar as-Siddiq', 'Umar al-Khattab', 'Uthman bin Affan', 'Ali bin Abi Talib'] },
+    { id: 'khalifah-gelaran', subject: 'sirah', darjah: 6, type: 'quiz', title: 'Gelaran Khalifah', icon: '🏷️',
+      list: 'khalifah', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Apakah gelaran khalifah ini?' },
+    { id: 'khalifah-jasa', subject: 'sirah', darjah: 6, type: 'quiz', title: 'Jasa Khalifah', icon: '📜',
+      list: 'khalifahJasa', prompt: 'text', qLang: 'ms', aLang: 'ms', ask: 'Siapakah khalifah ini?' },
+
+    /* ---- Bahasa Arab ---- */
+    { id: 'arab-nombor', subject: 'arab', darjah: 1, type: 'quiz', title: 'Nombor 1 hingga 10', icon: '🔢',
+      list: 'nomborArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah maksud perkataan Arab ini?',
+      speak: 'q', speakLang: 'ar' },
+    { id: 'arab-keluarga', subject: 'arab', darjah: 1, type: 'quiz', title: 'Keluarga', icon: '👨‍👩‍👧',
+      list: 'keluargaArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah maksud perkataan Arab ini?',
+      speak: 'q', speakLang: 'ar' },
+    { id: 'arab-badan', subject: 'arab', darjah: 1, type: 'quiz', title: 'Anggota Badan', icon: '🧍',
+      list: 'badanArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah maksud perkataan Arab ini?',
+      speak: 'q', speakLang: 'ar' },
+    { id: 'arab-haiwan', subject: 'arab', darjah: 1, type: 'quiz', title: 'Haiwan', icon: '🦁',
+      list: 'haiwanArab', reverse: true, prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Arab untuk haiwan ini.' },
+    { id: 'arab-belajar', subject: 'arab', darjah: 1, type: 'quiz', title: 'Alat Belajar', icon: '🎒',
+      list: 'belajarArab', reverse: true, prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Arab untuk benda ini.' },
+    { id: 'arab-hari', subject: 'arab', darjah: 1, type: 'quiz', title: 'Hari dalam Seminggu', icon: '📅',
+      list: 'hariArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Hari apakah ini?', speak: 'q', speakLang: 'ar' },
+    { id: 'arab-warna', subject: 'arab', darjah: 2, type: 'quiz', title: 'Warna', icon: '🎨',
+      list: 'warnaArab', prompt: 'color', aLang: 'ar', ask: 'Pilih perkataan Arab untuk warna ini.' },
+    { id: 'arab-buah', subject: 'arab', darjah: 2, type: 'quiz', title: 'Buah-buahan', icon: '🍎',
+      list: 'buahArab', reverse: true, prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Arab untuk buah ini.' },
+    { id: 'bulan-islam', subject: 'arab', darjah: 3, type: 'order', title: 'Susun Bulan Islam', icon: '🌙',
+      note: 'Susun 12 bulan Islam (Hijrah) mengikut turutan.',
+      items: ['Muharam', 'Safar', 'Rabiulawal', 'Rabiulakhir', 'Jamadilawal', 'Jamadilakhir',
+              'Rejab', 'Syaaban', 'Ramadan', 'Syawal', 'Zulkaedah', 'Zulhijjah'] },
+    { id: 'arab-rumah', subject: 'arab', darjah: 3, type: 'quiz', title: 'Di Rumah', icon: '🏠',
+      list: 'rumahArab', reverse: true, prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Arab untuk benda ini.' },
+    { id: 'arab-kenderaan', subject: 'arab', darjah: 4, type: 'quiz', title: 'Kenderaan', icon: '🚗',
+      list: 'kenderaanArab', reverse: true, prompt: 'emoji', aLang: 'ar', ask: 'Pilih perkataan Arab untuk kenderaan ini.' },
+    { id: 'arab-soalan', subject: 'arab', darjah: 4, type: 'quiz', title: 'Kata Tanya & Isim Isyarah', icon: '❓',
+      list: 'soalanArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah maksud perkataan Arab ini?' },
+    { id: 'arab-dhamir', subject: 'arab', darjah: 5, type: 'quiz', title: 'Dhamir (Kata Ganti)', icon: '🙋',
+      list: 'dhamirArab', prompt: 'text', qLang: 'ar', aLang: 'ms', ask: 'Apakah maksud dhamir ini?' },
+    { id: 'arab-lawan', subject: 'arab', darjah: 6, type: 'quiz', title: 'Lawan Kata', icon: '↔️',
+      list: 'lawanArab', prompt: 'text', qLang: 'ar', aLang: 'ar', ask: 'Apakah lawan kata ini?' }
+  ]
+};
+
+/* ==========================================================================
+   LOGIK (tidak perlu diubah untuk menambah kandungan)
+   ========================================================================== */
+const ROUND = 8;                       // bilangan soalan satu pusingan kuiz
+const PRAISE = ['Pandai! 🌟', 'Hebat! 👏', 'Betul! 🎉', 'Bagus sekali! ✨'];
+const TYPE_LABEL = { flash: 'Kad', quiz: 'Kuiz', order: 'Susun', trace: 'Lukis' };
+
+/* ---- storan ---- */
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('sraBelajar.' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('sraBelajar.' + k, JSON.stringify(v)); } catch (e) { /* abaikan */ } }
+};
+const savedD = Number(store.get('darjah', 2));
+const state = { view: 'home', subject: null, act: null, darjah: savedD >= 1 && savedD <= 6 ? savedD : 2 };
+let stars = store.get('stars', {});
+if (!stars || typeof stars !== 'object') stars = {};
+
+/* ---- pembantu ---- */
+const $app = document.getElementById('app');
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'style') e.style.cssText = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
+  return e;
+}
+// teks dengan bahasa betul: Arab/Jawi = kanan-ke-kiri
+const T = (text, lang, cls = '') => lang === 'ar'
+  ? h('span', { class: ('ar ' + cls).trim(), lang: 'ar', dir: 'rtl' }, text)
+  : h('span', { class: cls, lang: 'ms' }, text);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// reverse: tukar soalan/jawapan; answer: guna medan lain sebagai jawapan (cth. 'lawan')
+const itemsOf = act => CONTENT.lists[act.list].filter(i => (i.darjah ?? act.darjah) <= state.darjah)
+  .map(i => act.reverse ? { ...i, q: i.a, a: i.q } : act.answer ? { ...i, a: i[act.answer] } : i);
+const visible = act => act.darjah <= state.darjah;
+const subjectOf = id => CONTENT.subjects.find(s => s.id === id);
+
+/* ---- bintang ---- */
+const starEl = s => h('span', { class: 'stars', 'data-stars': s }, '⭐ ' + (stars[s] || 0));
+function addStar(s) {
+  stars[s] = (stars[s] || 0) + 1;
+  store.set('stars', stars);
+  document.querySelectorAll('[data-stars="' + s + '"]').forEach(el => {
+    el.textContent = '⭐ ' + stars[s];
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  });
+}
+document.getElementById('reset').addEventListener('click', () => {
+  if (confirm('Padam semua bintang dan mula semula?')) { stars = {}; store.set('stars', stars); render(); }
+});
+
+/* ---- sebutan (TTS): hanya jika ada suara ms / ar yang sepadan ---- */
+let voices = [];
+const voiceFor = lang => voices.find(v => new RegExp('^' + lang + '([-_]|$)', 'i').test(v.lang));
+function refreshSpeak() { document.querySelectorAll('.speak').forEach(b => { b.hidden = !voiceFor(b.dataset.lang); }); }
+function speakBtn(text, lang) {
+  return h('button', { class: 'btn speak', type: 'button', 'data-lang': lang, 'aria-label': 'Dengar sebutan', hidden: true,
+    onclick: () => {
+      const v = voiceFor(lang); if (!v) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(typeof text === 'function' ? text() : text);
+      u.voice = v; u.lang = v.lang; u.rate = 0.8;
+      speechSynthesis.speak(u);
+    } }, '🔊');
+}
+if ('speechSynthesis' in window) {
+  const load = () => { voices = speechSynthesis.getVoices(); refreshSpeak(); };
+  load();
+  speechSynthesis.addEventListener('voiceschanged', load);
+}
+
+/* ---- sambutan ---- */
+function confetti() {
+  const bits = ['🎉', '⭐', '🌙', '✨', '🎈', '🌸'];
+  const els = Array.from({ length: 28 }, () => h('span', { class: 'confetti', 'aria-hidden': 'true',
+    style: `left:${Math.random() * 100}vw;animation-duration:${2 + Math.random() * 2}s;animation-delay:${Math.random() * .6}s` },
+    bits[Math.floor(Math.random() * bits.length)]));
+  document.body.append(...els);
+  setTimeout(() => els.forEach(e => e.remove()), 5000);
+}
+function celebrate(box, text, again) {
+  box.append(h('div', { class: 'cele', role: 'status' },
+    h('p', { class: 'big-emoji' }, '🎉'), h('h2', {}, text),
+    h('div', { class: 'row' },
+      h('button', { class: 'btn primary', type: 'button', onclick: again }, 'Main lagi 🔁'),
+      h('button', { class: 'btn', type: 'button', onclick: () => go('subject') }, 'Kembali'))));
+  confetti();
+}
+
+/* ---- enjin kad (flashcard) ---- */
+function flash(stage, act) {
+  const items = itemsOf(act); let i = 0, flipped = false;
+  const front = h('span', { class: 'face front' }), back = h('span', { class: 'face back' });
+  const card = h('button', { class: 'card', type: 'button', onclick: () => { flipped = !flipped; draw(); } }, front, back);
+  const count = h('p', { class: 'count', 'aria-live': 'polite' });
+  const move = d => { i = (i + d + items.length) % items.length; flipped = false; draw(); };
+  function draw() {
+    const it = items[i];
+    front.replaceChildren(T(it.q, act.qLang, 'big'));
+    back.replaceChildren(T(it.a, act.aLang, 'back-txt'));
+    card.classList.toggle('flipped', flipped);
+    front.setAttribute('aria-hidden', flipped); back.setAttribute('aria-hidden', !flipped);
+    card.setAttribute('aria-label', `Kad ${i + 1}: ${flipped ? it.a : it.q}. Tekan untuk pusing kad.`);
+    count.textContent = `${i + 1} / ${items.length} - tekan kad untuk pusing`;
+  }
+  stage.append(card, count,
+    h('div', { class: 'row' },
+      h('button', { class: 'btn', type: 'button', onclick: () => move(-1) }, '⬅ Sebelum'),
+      act.speak ? speakBtn(() => items[i][act.speak], act.speakLang) : null,
+      h('button', { class: 'btn primary', type: 'button', onclick: () => move(1) }, 'Seterusnya ➡')));
+  draw();
+}
+
+/* ---- enjin kuiz pilihan berganda ---- */
+function quiz(stage, act) {
+  const pool = itemsOf(act);
+  const order = shuffle(pool).slice(0, ROUND);
+  const answers = [...new Set([...pool.map(p => p.a), ...(act.extra || [])])];
+  let n = 0, got = 0;
+  function next() {
+    if (n >= order.length) {
+      stage.replaceChildren();
+      return celebrate(stage, `Hebat! Kamu dapat ${got} bintang ⭐`, () => { stage.replaceChildren(); quiz(stage, act); });
+    }
+    const it = order[n];
+    const opts = shuffle([it.a, ...shuffle(it.wrong || answers.filter(a => a !== it.a)).slice(0, 3)]);
+    const msg = h('p', { class: 'msg', 'aria-live': 'polite' });
+    const nextBtn = h('button', { class: 'btn primary', type: 'button', hidden: true,
+      onclick: () => { n++; next(); } }, n + 1 >= order.length ? 'Selesai ✔' : 'Seterusnya ➡');
+    const buttons = opts.map(o => {
+      const b = h('button', { class: 'btn choice', type: 'button', onclick: () => {
+        if (o === it.a) {
+          buttons.forEach(x => { x.disabled = true; });
+          b.classList.add('right'); got++; addStar(act.subject);
+          msg.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] + (act.prompt === 'text' ? '' : ` (${it.q})`);
+          nextBtn.hidden = false; nextBtn.focus();
+        } else { b.disabled = true; b.classList.add('wrong'); msg.textContent = 'Cuba lagi 😊'; }
+      } }, T(o, act.aLang));
+      return b;
+    });
+    const prompt = act.prompt === 'emoji' ? h('span', { class: 'emoji', role: 'img', 'aria-label': it.q }, it.emoji)
+      : act.prompt === 'color' ? h('div', { class: 'swatch', role: 'img', 'aria-label': 'Contoh warna', style: `background:${it.color}` })
+      : T(it.q, act.qLang, act.qLang === 'ar' ? 'ptxt ar' : 'ptxt');
+    stage.replaceChildren(
+      h('p', { class: 'progress' }, `Soalan ${n + 1} / ${order.length}`),
+      h('p', { class: 'ask' }, act.ask),
+      h('div', { class: 'promptbox' }, prompt, act.speak ? speakBtn(it[act.speak], act.speakLang) : null),
+      h('div', { class: 'choices' }, buttons),
+      msg, h('div', { class: 'row' }, nextBtn));
+    refreshSpeak();
+    stage.tabIndex = -1; stage.focus({ preventScroll: true });
+  }
+  next();
+}
+
+/* ---- enjin susun mengikut turutan ---- */
+function order(stage, act) {
+  const correct = act.items; let k = 0;
+  let mixed = shuffle(correct);
+  while (correct.length > 1 && mixed.every((t, i) => t === correct[i])) mixed = shuffle(correct);
+  const placed = h('ol', { class: 'placed', 'aria-label': 'Susunan kamu' });
+  const msg = h('p', { class: 'msg', 'aria-live': 'polite' }, 'Yang manakah dahulu?');
+  const pool = h('div', { class: 'pool' }, mixed.map(t => {
+    const b = h('button', { class: 'btn', type: 'button', onclick: () => {
+      if (t === correct[k]) {
+        k++; b.remove(); placed.append(h('li', {}, t)); addStar(act.subject);
+        if (k === correct.length) {
+          pool.remove(); msg.textContent = '';
+          celebrate(stage, 'Hebat! Susunan kamu betul ⭐', () => { stage.replaceChildren(); order(stage, act); });
+        } else { msg.textContent = PRAISE[Math.floor(Math.random() * PRAISE.length)] + ' Seterusnya?'; pool.querySelector('button').focus(); }
+      } else {
+        b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+        msg.textContent = 'Cuba lagi!';
+      }
+    } }, t);
+    return b;
+  }));
+  stage.append(placed, msg, pool);
+}
+
+/* ---- enjin lukis huruf (canvas + Pointer Events) ---- */
+let padInit = null;
+function trace(stage, act) {
+  const items = itemsOf(act); let i = 0;
+  const ghost = h('div', { class: 'ghost ar', 'aria-hidden': 'true', lang: 'ar', dir: 'rtl' });
+  const canvas = h('canvas', { 'aria-label': 'Kawasan melukis huruf' });
+  const pad = h('div', { class: 'pad' }, ghost, canvas);
+  const cap = h('p', { class: 'count' });
+  const ctx = canvas.getContext('2d');
+  function fit() { // saiz semula juga memadam lukisan
+    const r = pad.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+    canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    ctx.lineWidth = 16; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = '#E8590C';
+  }
+  let on = false, last = null;
+  const pos = e => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  canvas.addEventListener('pointerdown', e => {
+    on = true; canvas.setPointerCapture(e.pointerId); last = pos(e);
+    ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(last[0] + .01, last[1]); ctx.stroke(); e.preventDefault();
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!on) return;
+    const p = pos(e); ctx.beginPath(); ctx.moveTo(...last); ctx.lineTo(...p); ctx.stroke(); last = p;
+  });
+  ['pointerup', 'pointercancel'].forEach(t => canvas.addEventListener(t, () => { on = false; }));
+  function show() { ghost.replaceChildren(items[i].q); cap.textContent = `Huruf: ${items[i].a}  (${i + 1} / ${items.length})`; fit(); }
+  stage.append(pad, cap, h('div', { class: 'row' },
+    h('button', { class: 'btn', type: 'button', onclick: fit }, '🧽 Padam'),
+    speakBtn(() => items[i].a, 'ms'),
+    h('button', { class: 'btn primary', type: 'button', onclick: () => { i = (i + 1) % items.length; show(); } }, 'Seterusnya ➡')));
+  padInit = fit; show();
+}
+window.addEventListener('resize', () => { if (padInit) padInit(); });
+
+/* ---- paparan ---- */
+const ENGINES = { flash, quiz, order, trace };
+function go(view, subject, act) {
+  state.view = view;
+  if (subject !== undefined) state.subject = subject;
+  if (act !== undefined) state.act = act;
+  render();
+}
+const backBtn = (label, fn) => h('button', { class: 'btn', type: 'button', onclick: fn }, '⬅ ' + label);
+
+const VIEWS = {
+  home() {
+    $app.append(
+      h('h1', {}, 'Assalamualaikum! 👋'),
+      h('p', { class: 'sub' }, 'Jom belajar dan kumpul bintang hari ini!'),
+      h('h2', { id: 'dj' }, 'Aku di Darjah…'),
+      h('div', { class: 'darjah', role: 'group', 'aria-labelledby': 'dj' },
+        [1, 2, 3, 4, 5, 6].map(n => h('button', { class: 'btn', type: 'button', 'aria-label': 'Darjah ' + n,
+          'aria-pressed': String(n === state.darjah),
+          onclick: () => { state.darjah = n; store.set('darjah', n); render(); } }, String(n)))),
+      h('h2', {}, 'Pilih pelajaran'),
+      h('div', { class: 'tiles' }, CONTENT.subjects.map(s =>
+        h('button', { class: 'tile', type: 'button', style: `--c:${s.color};--t:${s.tint}`, onclick: () => go('subject', s.id) },
+          h('span', { class: s.arabicIcon ? 'ico ar' : 'ico', 'aria-hidden': 'true', lang: s.arabicIcon ? 'ar' : null }, s.icon),
+          h('span', {}, s.name), starEl(s.id)))));
+  },
+  subject() {
+    const s = subjectOf(state.subject);
+    const all = CONTENT.activities.filter(a => a.subject === s.id), shown = all.filter(visible);
+    $app.append(
+      h('div', { class: 'topbar' }, backBtn('Utama', () => go('home')), starEl(s.id)),
+      h('h1', {}, s.name),
+      h('div', { class: 'acts' }, shown.map(a =>
+        h('button', { class: 'btn act', type: 'button', onclick: () => go('activity', undefined, a.id) },
+          h('span', { class: 'ico', 'aria-hidden': 'true' }, a.icon),
+          h('span', {}, a.title, h('small', {}, TYPE_LABEL[a.type] + ' - Darjah ' + a.darjah + '+'))))),
+      !shown.length ? h('p', { class: 'sub' }, `Pelajaran ini bermula di Darjah ${Math.min(...all.map(a => a.darjah))}. Tak lama lagi! 🌈`)
+        : all.length > shown.length ? h('p', { class: 'sub' }, 'Ada lagi aktiviti menunggu di darjah yang lebih tinggi! 🌈') : '');
+  },
+  activity() {
+    const act = CONTENT.activities.find(a => a.id === state.act);
+    const stage = h('div', { class: 'stage' });
+    $app.append(
+      h('div', { class: 'topbar' }, backBtn('Kembali', () => go('subject')), starEl(act.subject)),
+      h('h1', {}, act.title),
+      act.note ? h('p', { class: 'sub' }, act.note) : '',
+      stage);
+    ENGINES[act.type](stage, act);
+  }
+};
+
+function render() {
+  padInit = null;
+  $app.replaceChildren();
+  VIEWS[state.view]();
+  refreshSpeak();
+  window.scrollTo(0, 0);
+  $app.focus({ preventScroll: true });
+}
+render();
+</script>
+</body>
+</html>
